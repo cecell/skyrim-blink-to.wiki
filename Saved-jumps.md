@@ -4,6 +4,10 @@ A saved jump is a bookmark. It remembers your exact position, which way you were
 
 Saved jumps are not part of your save games. They are shared by all your characters and all your saves.
 
+## Overriding a place
+
+A saved jump whose name matches a place (see [[Places]]: `whiterun`, `Raven Rock`, any map marker's name; case, spaces, hyphens and apostrophes ignored) is your own spot for that place: `jumpto whiterun` and `jumpto back whiterun` go to it instead of the default place. `jumpto save whiterun` says so (`used instead of the default; 'jumpto reset whiterun' brings the default back`), `jumpto reset whiterun` or `jumpto deletejump whiterun` removes it, and `jumpto listjumps` marks it. The defaults themselves are never written to your file. A jump you saved earlier under such a name counts as an override too.
+
 ## Names
 
 - 1 to 64 characters. (The mod counts bytes, so letters like "é" or non-English letters may count as more than one.)

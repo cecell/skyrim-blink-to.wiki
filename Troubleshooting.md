@@ -44,6 +44,18 @@ The part after the `:` isn't a worldspace in your game. Check the spelling. Try 
 **`jumpto: nothing after ':' (a worldspace form ID or editor ID)`**
 You typed a colon and nothing after it. Remove the colon or add a worldspace.
 
+**`jumpto: '<text>' isn't X,Y, a place or map marker name, and no cell has that form ID or editor ID`**
+`<text>` is not coordinates, not a built-in place, not a cell, not the name of any map marker and not a worldspace. Check the spelling; `jumpto places <part of the name>` searches the places and map markers.
+
+**`jumpto: <place> is in <plugin>, which isn't loaded`**
+The place belongs to a plugin that isn't in your load order (Raven Rock, Skaal Village and Tel Mithryn need Dragonborn.esm).
+
+**`jumpto: there is also a marker called '<name>' in <worldspace> (<form ID>)`**
+Not an error. Several map markers have that name; the one in your worldspace (else Tamriel, else the lowest form ID) was used.
+
+**`jumpto: using your own '<name>'`**
+Not an error. You have a saved jump with a place's name, so it is used. `jumpto reset <name>` removes it.
+
 **`jumpto: <worldspace> has no cell <x>,<y>`**
 The worldspace has no cell at those coordinates (the game's own cell loader found no cell record there), so the jump was not started and you stay where you are. Pick other coordinates. Worldspace grids reach far beyond their land, but not everywhere (Solstheim has cells from -64 to 127 on both axes).
 

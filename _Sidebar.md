@@ -3,6 +3,7 @@
 - [[Home]]
 - [[I want to]]
 - [[Command reference]]
+- [[Places]]
 - [[Saved jumps]]
 - [[Where you land]]
 - [[Troubleshooting]]

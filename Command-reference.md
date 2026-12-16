@@ -1,6 +1,6 @@
 # Command reference
 
-Everything starts with `jumpto`, typed in the console. The word `jumpto` and all the sub-commands (`whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump`, `removejump`, `help`) can be written in any case.
+Everything starts with `jumpto`, typed in the console. The word `jumpto` and all the sub-commands (`whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump`, `removejump`, `places`, `reset`, `help`) can be written in any case.
 
 Every message the mod prints appears in the console and is also written to the log file (see [[Troubleshooting]]). Messages start with `jumpto:`. Most sample output below uses invented values. Those are marked as examples.
 
@@ -12,6 +12,10 @@ Quick list:
 | --- | --- |
 | `jumpto X,Y[:worldspace]` | go to an exterior cell by grid coordinates |
 | `jumpto <cell>[:worldspace]` | go to a cell by form ID or editor ID |
+| `jumpto <place>` | go to a place by its name: `whiterun`, `winterhold`, `raven rock`, or any map marker's name (see [[Places]]) |
+| `jumpto places [text]` | list the built-in places, and map markers matching text |
+| `jumpto reset <place>` | give a place back its default spot |
+| `jumpto reset all` | give every overridden place back its default |
 | `jumpto <worldspace>` | go to a worldspace without naming a cell: Raven Rock, Whiterun's gate, a city gate, an entrance |
 | `jumpto whereami` | show where you are |
 | `jumpto save <name>` | remember where you are |
@@ -82,6 +86,40 @@ Problems with this form:
 - `jumpto: nothing after ':' (a worldspace form ID or editor ID)` (you typed a colon and nothing after it)
 - `jumpto: worldspace 00012345 has no editor ID, which the game needs to move you there`
 
+## Go to a place by name
+
+```
+jumpto whiterun
+jumpto raven-rock
+jumpto bleak falls barrow
+```
+
+Places have their own page: [[Places]]. In short: the five cities take you just inside the gate, the towns and villages to their map marker's fast travel target, any other map marker by its displayed name to its fast travel target. Names ignore case, spaces, hyphens and apostrophes. `jumpto save <place name>` makes your own spot for the place, `jumpto reset <place name>` brings the default back.
+
+Order in which `jumpto <text>` is tried: X,Y; your own spot for a place; a built-in place; a cell by form ID or editor ID; a map marker by name; a worldspace alone.
+
+Messages: `jumpto: going to <place>`, `jumpto: using your own '<name>'`, `jumpto: <place> is in <plugin>, which isn't loaded`, `jumpto: there is also a marker called '<name>' in <worldspace> (<form ID>)`.
+
+## places
+
+```
+jumpto places
+jumpto places <text>
+```
+
+Lists the built-in places in groups, with `(yours)` after those you have overridden, and says that any map marker name works. With text, only the places whose name contains it, and also the map markers whose name contains it (at most 40, then `... and N more`).
+
+## reset
+
+```
+jumpto reset <place>
+jumpto reset all
+```
+
+`reset <place>` removes your own spot for the place: `jumpto: '<name>' is back to the default`; with none: `jumpto: '<name>' already uses the default`; for a name that is not a place: `jumpto: '<name>' isn't a place name (jumpto places); jumpto deletejump is for other saved jumps`.
+
+`reset all` reverts every overridden place and nothing else. The first run only lists the spots it would delete; run it again as the very next jumpto command to do it. See [[Places]].
+
 ## Go to a worldspace without naming a cell
 
 ```
@@ -119,6 +157,8 @@ jumpto 0x000133C6
 jumpto 000133C6
 ```
 
+(If your text is the name of a place, it goes to the place instead: see [[Places]]. The form ID still reaches the cell.)
+
 The mod first tries your text as a form ID. If no cell has that ID, it tries it as an editor ID. If neither works:
 
 ```
@@ -149,7 +189,7 @@ jumpto: <cell> is in <its worldspace>, not <the one you gave>
 
 If the cell has no coordinates or no worldspace: `jumpto: <cell> is an exterior cell without coordinates or worldspace`.
 
-**Words you can't use as an editor ID.** The first word of the line is checked for the sub-commands `whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump` and `removejump` before anything else. A cell whose editor ID is exactly one of those words can only be reached by its form ID.
+**Words you can't use as an editor ID.** The first word of the line is checked for the sub-commands `whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump`, `removejump`, `places` and `reset` before anything else. A cell whose editor ID is exactly one of those words can only be reached by its form ID.
 
 ## whereami
 
@@ -283,6 +323,7 @@ Other outputs:
 - `jumpto: 1 saved jump` (singular)
 - `jumpto: no saved jumps yet (jumpto save <name>)`
 - `jumpto: no saved jump has 'text' in its name`
+- A saved jump that is your own spot for a place is marked `(your own spot for this place; jumpto reset <name>)`.
 - `  (2 entries in jumps.json couldn't be read and are kept as it is; see the log)`: the file has entries the mod can't use. See [[Saved jumps]].
 
 ## showjump
@@ -315,11 +356,13 @@ jumpto deletejump <name>
 jumpto removejump <name>
 ```
 
-Removes a saved jump and writes the file. The name is matched ignoring case, like the other commands. Output:
+Removes a saved jump and writes the file. If the jump is your own spot for a place, the default place is used again and the console says so. The name is matched ignoring case, like the other commands. Output:
 
 ```
 jumpto: deleted 'my house'
 ```
+
+For a place override: `jumpto: deleted 'whiterun'` and `jumpto: the default 'whiterun' is used again`.
 
 If there is no such jump: `jumpto: no saved jump is called 'name' (jumpto listjumps)`. If the file can't be written, you also get `jumpto: deleted for this session only: <reason>`. It also removes an entry of that name that the mod could not read (see [[Saved jumps]]).
 

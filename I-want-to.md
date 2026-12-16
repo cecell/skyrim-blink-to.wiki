@@ -10,6 +10,36 @@ jumpto 5,-3
 
 Details: [[Command reference]] (section "Go by coordinates"), and [[Where you land]].
 
+## Go to a city or town by name
+
+```
+jumpto whiterun
+jumpto winterhold
+jumpto shors stone
+jumpto raven rock
+```
+
+Details and the full list: [[Places]]. Any map marker name works, for example `jumpto bleak falls barrow`. `jumpto places` lists the built-in places.
+
+## Use my own spot for a city
+
+Stand where you want to arrive and save a jump under the place's name:
+
+```
+jumpto save whiterun
+```
+
+From then on `jumpto whiterun` goes to your spot. Details: [[Places]] ("Your own spot for a place").
+
+## Go back to the default spot
+
+```
+jumpto reset whiterun
+jumpto reset all
+```
+
+The second one reverts all your overridden places; run it twice in a row to confirm. Details: [[Places]].
+
 ## Go to a cell in another worldspace, such as Solstheim
 
 ```

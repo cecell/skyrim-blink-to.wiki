@@ -12,6 +12,9 @@ You type `jumpto` in the console (the `~` key), followed by where you want to go
 
 ```
 jumpto 5,-3
+jumpto whiterun
+jumpto raven rock
+jumpto bleak falls barrow
 jumpto 12,5:DLC2SolstheimWorld
 jumpto DLC2SolstheimWorld
 jumpto WhiterunBanneredMare
@@ -40,6 +43,7 @@ The game's own commands are useful but blunt.
 - **A better landing spot.** In an exterior it looks for open, walkable ground near the middle of the cell and puts you a few units above it. See [[Where you land]].
 - **God mode while you fall.** You are protected from the jump until your feet touch the ground. Then your god mode setting goes back to what it was.
 - **It works from anywhere.** Including from inside an interior.
+- **Places by name.** `jumpto whiterun`, `jumpto winterhold`, `jumpto shors stone`: the five cities, the towns and villages and three places on Solstheim are built in, and any map marker's name works. Save your own spot under a place's name to override it, and `jumpto reset` brings the default back. See [[Places]].
 - **Saved jumps.** Bookmark your exact position and heading, and use it from any character; delete them with `jumpto deletejump`. A damaged entry in the file does not spoil the others. See [[Saved jumps]].
 - **Open cities.** With Open Cities Skyrim or SR Exterior Cities the city is in Tamriel; jumps to the city worldspace go to the same place in Tamriel. See [[Where you land]].
 - **Helpful messages.** The console tells you where you landed and why a jump failed. See [[Troubleshooting]].
@@ -49,6 +53,8 @@ The game's own commands are useful but blunt.
 - Skyrim Special Edition or Anniversary Edition (Windows, not VR)
 - [SKSE64](https://skse.silverlock.org/)
 - [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)
+
+Version 0.3 (places by name) has not been tried in game.
 
 Tested versions:
 
@@ -118,6 +124,7 @@ If nothing happens, or the console says the command is unknown, see [[Troublesho
 
 - [[I want to]]: a task index. Find the command for what you want to do.
 - [[Command reference]]: every form of `jumpto`, with arguments and sample output.
+- [[Places]]: places by name, map markers, your own spot for a place, going back to the default.
 - [[Saved jumps]]: names, the file, its format, damaged entries, sharing and deleting.
 - [[Where you land]]: how you get there, how the landing spot is chosen, water, open cities, interiors, god mode and timeouts.
 - [[Troubleshooting]]: every message the mod prints, what to do, the log file and the known limits.
