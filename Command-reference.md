@@ -1,6 +1,6 @@
 # Command reference
 
-Everything starts with `jumpto`, typed in the console. The word `jumpto` and all the sub-commands (`whereami`, `save`, `back`, `listjumps`, `showjump`, `help`) can be written in any case.
+Everything starts with `jumpto`, typed in the console. The word `jumpto` and all the sub-commands (`whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump`, `removejump`, `help`) can be written in any case.
 
 Every message the mod prints appears in the console and is also written to the log file (see [[Troubleshooting]]). Messages start with `jumpto:`. Most sample output below uses invented values. Those are marked as examples.
 
@@ -12,14 +12,16 @@ Quick list:
 | --- | --- |
 | `jumpto X,Y[:worldspace]` | go to an exterior cell by grid coordinates |
 | `jumpto <cell>[:worldspace]` | go to a cell by form ID or editor ID |
+| `jumpto <worldspace>` | go to a worldspace without naming a cell: Raven Rock, Whiterun's gate, a city gate, an entrance |
 | `jumpto whereami` | show where you are |
 | `jumpto save <name>` | remember where you are |
 | `jumpto back <name>` | go back to a saved spot |
 | `jumpto listjumps [text]` | list saved jumps |
 | `jumpto showjump <name>` | show where a saved jump is |
+| `jumpto deletejump <name>` | forget a saved jump (also `removejump`) |
 | `jumpto help` | show the syntax |
 
-There is no command to delete a saved jump. See [[Saved jumps]] for how to remove one by editing the file.
+`jumpto deletejump <name>` removes a saved jump. See [[Saved jumps]].
 
 ## Writing form IDs, coordinates and worldspaces
 
@@ -64,13 +66,41 @@ A name followed by a quoted name, such as `WhiterunBanneredMare "The Bannered Ma
 
 The second line says how far you ended up from the cell's center, what you are standing on (`the ground`, `a structure`, `a tree`, `an object` or `the water`), and your coordinates. If no open spot was found it adds `(no open spot found; this is the highest point nearest the center)`. See [[Where you land]].
 
-If the target is in another worldspace, or you start in an interior, the mod first moves you into that worldspace and then on to the cell. This can take a while and shows a loading screen. The log file records the waiting progress every 2 seconds; the console does not.
+**How you get there.** From an interior or from another worldspace, the mod hands the game one complete destination (the cell's center in that worldspace) through the same function the game uses for load doors and fast travel. The game then does one normal loading screen, including into a worldspace you have not been in yet this session. Within the worldspace you are already in, it uses the game's `cow` command. Before the jump starts the mod checks:
+
+- If the worldspace has no cell at those coordinates the jump does not start: `jumpto: <worldspace> has no cell <x>,<y>`. (Solstheim's grid, for example, runs from -64 to 127, with open sea at the edges; beyond that there are no cells.)
+- On game versions where this method has not been checked (anything before 1.6.1130, or if the game's code is not what the mod expects), the older way is used: the mod first moves you to a reference inside the target worldspace, waits, then runs `cow`. The log says which way was used. See [[Where you land]].
+
+The log file records the waiting progress every 2 seconds; the console does not.
+
+If the cell does not load within 30 seconds, you are taken back to where you started (once). See [[Where you land]].
 
 Problems with this form:
 
+- `jumpto: <worldspace> has no cell <x>,<y>` (the worldspace has no such cell: pick coordinates inside its grid)
 - `jumpto: no worldspace has the form ID or editor ID 'xyz'` (the part after the colon wasn't found)
 - `jumpto: nothing after ':' (a worldspace form ID or editor ID)` (you typed a colon and nothing after it)
 - `jumpto: worldspace 00012345 has no editor ID, which the game needs to move you there`
+
+## Go to a worldspace without naming a cell
+
+```
+jumpto <worldspace>
+jumpto :<worldspace>
+```
+
+If what you type is not X,Y and no cell has that name, but a worldspace does (editor ID or form ID), you are taken to the place that stands for that worldspace. `jumpto :DLC2SolstheimWorld` and `jumpto DLC2SolstheimWorld` do the same. A cell that has the same editor ID as your text still wins over a worldspace.
+
+| Worldspace | Where you go |
+| --- | --- |
+| Solstheim (`DLC2SolstheimWorld`) | Raven Rock: the position and heading of the Raven Rock fast travel marker, read from the game as it is now (the vanilla spot if it is missing). You go there even if you are already on Solstheim. Message: `jumpto: no cell given; going to Raven Rock` |
+| Tamriel | in front of Whiterun's gate, facing the gate. The spot is the outside arrival marker of Whiterun's city-side door (the vanilla spot if the door or its link is missing, or the marker is more than 1000 units from it) |
+| `WhiterunWorld`, `SolitudeWorld`, `WindhelmWorld`, `RiftenWorld`, `MarkarthWorld` | just inside the city's gate: the arrival marker of the Tamriel-side gate door (for Solitude, the one of its two gates that is enabled). If the city is open, see [[Where you land]] ("Open cities mods") |
+| any other worldspace (also from mods) | its entrance: the arrival marker of a load door in another worldspace (or, failing that, in an interior) whose linked door stands in this worldspace's persistent cell. Enabled doors first, then the lowest form ID |
+
+You land at that exact spot, facing the saved heading; there is no search for an open spot (except for open cities). The console says `jumpto: no cell given; going to ...` and then goes on like `jumpto back`.
+
+If no entrance is found: `jumpto: which cell of <worldspace>? Add X,Y, like jumpto 5,-11:<worldspace>`.
 
 ## Go by form ID or editor ID
 
@@ -119,7 +149,7 @@ jumpto: <cell> is in <its worldspace>, not <the one you gave>
 
 If the cell has no coordinates or no worldspace: `jumpto: <cell> is an exterior cell without coordinates or worldspace`.
 
-**Words you can't use as an editor ID.** The first word of the line is checked for the sub-commands `whereami`, `save`, `back`, `listjumps` and `showjump` before anything else. A cell whose editor ID is exactly one of those words can only be reached by its form ID.
+**Words you can't use as an editor ID.** The first word of the line is checked for the sub-commands `whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump` and `removejump` before anything else. A cell whose editor ID is exactly one of those words can only be reached by its form ID.
 
 ## whereami
 
@@ -204,14 +234,16 @@ Takes you to the exact spot you saved, facing the way you were facing. It does n
 
 What happens:
 
-1. The mod goes to the saved cell (it moves you into the saved worldspace first if needed, as described under [[Where you land]]).
+1. The mod goes to the saved cell, in one move, the same way as for coordinates (see above and [[Where you land]]).
 2. When the cell has loaded, you are placed at the saved spot, 8 units higher so you don't end up under the floor, and turned to the saved heading.
+3. A spot saved in an open city's worldspace is taken to the same position in Tamriel (see [[Where you land]]).
+
 
 Output (example):
 
 ```
 jumpto: going to Tamriel cell 5,-3
-jumpto: back at 22592, -10176, -3601
+jumpto: at 22592, -10176, -3601
 jumpto: landed; god mode off
 ```
 
@@ -222,6 +254,7 @@ Errors:
 - `jumpto: no saved jump is called 'name' (jumpto listjumps)`
 - `jumpto: the cell of 'name' isn't in this game (...)` (an interior whose plugin or cell can't be found)
 - `jumpto: the worldspace of 'name' isn't in this game (...)`
+- `jumpto: <worldspace> has no cell <x>,<y>` (the saved cell no longer exists in that worldspace)
 
 The part in brackets says what was saved, for example `not in this game: 0133C6 in SomeMod.esp SomeEditorID`.
 
@@ -250,6 +283,7 @@ Other outputs:
 - `jumpto: 1 saved jump` (singular)
 - `jumpto: no saved jumps yet (jumpto save <name>)`
 - `jumpto: no saved jump has 'text' in its name`
+- `  (2 entries in jumps.json couldn't be read and are kept as it is; see the log)`: the file has entries the mod can't use. See [[Saved jumps]].
 
 ## showjump
 
@@ -274,6 +308,21 @@ Unlike `whereami`, this does not print a `jumpto` line.
 
 If the name is unknown: `jumpto: no saved jump is called 'name' (jumpto listjumps)`.
 
+## deletejump
+
+```
+jumpto deletejump <name>
+jumpto removejump <name>
+```
+
+Removes a saved jump and writes the file. The name is matched ignoring case, like the other commands. Output:
+
+```
+jumpto: deleted 'my house'
+```
+
+If there is no such jump: `jumpto: no saved jump is called 'name' (jumpto listjumps)`. If the file can't be written, you also get `jumpto: deleted for this session only: <reason>`. It also removes an entry of that name that the mod could not read (see [[Saved jumps]]).
+
 ## help
 
 ```
@@ -286,6 +335,6 @@ All three print the syntax summary in the console. Typing `jumpto` with nothing 
 
 ## Other things all jumps do
 
-- **God mode** is turned on when the jump starts and turned off when you land. If you already had it on (`tgm`), it stays on. See [[Where you land]].
+- **God mode** is turned on when the jump starts and turned off when you land. If you already had it on (`tgm`), it stays on. After a jump that failed it is turned off within 3 seconds, and if you load a save or start a new game during a jump it is put back at once. See [[Where you land]].
 - **One at a time.** If you type a second `jumpto` while one is still running, the new one takes over, and your original god mode setting is kept.
 - **Only the console.** `jumpto` is a console command. It is not a script function and isn't available from other mods.

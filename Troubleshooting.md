@@ -22,7 +22,7 @@ The mod listens for `jumpto` by hooking the console. Look in the log for one of 
 
 - `Console hook installed for 'jumpto' (verified Script::CompileAndRun)`: all fine.
 - `Console hook installed for 'jumpto' (chained after another mod's hook)`: also fine. Another mod hooks the console too, and works alongside this one.
-- `Console hook not installed: expected a call at <address>, found byte <value>`: the game's code isn't what the mod expects. This usually means a game version the mod doesn't know. It was built for 1.6.1170, and tested only there. Please report it with your game version.
+- `Console hook not installed: expected a call at <address>, found byte <value>`: the game's code isn't what the mod expects. This usually means a game version the mod doesn't know. The hook was built for 1.6.1170 and has loaded on 1.7.104. Please report it with your game version.
 - `Console hook not installed: the call at <address> goes to <address>, not Script::CompileAndRun (<address>)`: same kind of problem, or a mod that changes the console in a way the mod doesn't recognise. Report it.
 - `Failed to register the SKSE message listener`: the hook was never attempted. Report it.
 
@@ -44,6 +44,21 @@ The part after the `:` isn't a worldspace in your game. Check the spelling. Try 
 **`jumpto: nothing after ':' (a worldspace form ID or editor ID)`**
 You typed a colon and nothing after it. Remove the colon or add a worldspace.
 
+**`jumpto: <worldspace> has no cell <x>,<y>`**
+The worldspace has no cell at those coordinates (the game's own cell loader found no cell record there), so the jump was not started and you stay where you are. Pick other coordinates. Worldspace grids reach far beyond their land, but not everywhere (Solstheim has cells from -64 to 127 on both axes).
+
+**`jumpto: which cell of <worldspace>? Add X,Y, like jumpto 5,-11:<worldspace>`**
+You named a worldspace without a cell and the mod knows no place for it (it is not Solstheim, Tamriel or one of the five cities, and no load door was found that leads into it). Add the cell: `jumpto 5,-11:<worldspace>`.
+
+**`jumpto: no cell given; going to ...`**
+Not an error. You named a worldspace alone and the mod says where it takes you (Raven Rock, in front of Whiterun's gate, inside a city's gate, an entrance).
+
+**`jumpto: <city> is an open city in this game; going to its place in Tamriel`**
+Not an error. Your game has an open cities mod and that city's Tamriel gate no longer works, so the jump goes to the same position in Tamriel. See [[Where you land]] ("Open cities mods"). If the city is not actually open in your game, send the log: it lists what it found for each gate (`jumpto: gate ...`).
+
+**`jumpto: that spot is buried or blocked here; looking for the nearest open spot to it`**
+Not an error. The marker or saved spot is inside the ground or a wall now (a mod changed it), so you are put on the nearest open spot to it.
+
 **`jumpto: '<text>' isn't X,Y, and no cell has that form ID or editor ID`**
 What you typed isn't two coordinates, and no cell matches it. Check the spelling, or type X,Y. If the text looks like a form ID, the message adds `(an exterior cell's form only exists while it's loaded: use its X,Y)`. Exterior cells can only be found by form ID while they are loaded, so use `X,Y` (see `jumpto whereami` for the numbers). Coordinates must be whole numbers from -1000 to 1000.
 
@@ -57,7 +72,7 @@ The exterior cell you named lies in another worldspace than the one after your c
 The game has no grid position for that cell. Use `X,Y:worldspace` instead.
 
 **`jumpto: worldspace <id> has no editor ID, which the game needs to move you there`**
-The jump uses the game's `cow` command, and that command needs a worldspace editor ID. This worldspace has none in memory, so the mod can't go there.
+Only on the older way in (game versions before 1.6.1130): it uses the game's `cow` command, and that command needs a worldspace editor ID. This worldspace has none in memory, so the mod can't go there. The direct move does not need an editor ID.
 
 **`jumpto: the worldspace isn't loaded`**
 The worldspace for the jump could not be found (for example Tamriel when starting from an interior). Report it with the log.
@@ -70,11 +85,20 @@ The game refused the move into an interior. Try another cell, and report it if i
 
 ## Messages while a jump runs
 
-**`jumpto: couldn't enter <worldspace> within 60 seconds; staying where the game put you`**
-Moving into another worldspace took too long. Try again. If it keeps happening, send the log: its status lines show what the game was doing.
+**`jumpto: the cell didn't load within 30 seconds; taking you back to where you started`**
+The cell never became ready (loaded with collision). You are returned to where you started with the same kind of move, once. Try again. If it keeps happening, send the log: its status lines show what the game was doing.
 
-**`jumpto: the cell didn't load within 60 seconds; staying where the game put you`**
-The cell never became ready (loaded with collision). Same advice.
+**`... (and couldn't take you back either); staying where the game put you`**
+The way back did not arrive either. You stay where the game put you. God mode ends within 3 seconds.
+
+**`jumpto: couldn't enter <worldspace> within 60 seconds; staying where the game put you`** and **`jumpto: the cell didn't load within 60 seconds; staying where the game put you`**
+The same problem on the older way in (game versions before 1.6.1130, or if the game's code was not what the mod expects; the log says `direct moves are off`). There is no way back there.
+
+**`jumpto: no ground in this cell; placed on the water at ...`**
+Not an error. The cell has water but nothing to stand on (open sea with no land record): you are put on the water.
+
+**`jumpto: this looks like open sea`**
+Not an error. You were placed on water in a cell that holds no objects.
 
 **`jumpto: the cell has no collision loaded; staying where the game put you`**
 The cell was there, but the game had no collision for it. Try again.
@@ -86,7 +110,7 @@ The search found nothing to stand on anywhere in the cell. Often this is open se
 Added to the `placed` message. Not an error. The cell had no open, flat spot, so you were put on the highest surface near the center. Check where you are. You may be on a roof or a tree.
 
 **Black screen, then back where you started**
-Likely a cell in the open sea far from land. A worldspace's grid is far bigger than its land (Solstheim's is 192 by 192 cells of sea around a small island). Pick coordinates on land.
+Seen with version 0.1, which entered other worldspaces through a marker and `cow`: a cell in the open sea far from land. From 0.2 the mod hands the game a complete destination instead, and a cell that does not exist is refused beforehand. If you still get a black screen, send the log (it says which way the jump used). A worldspace's grid is far bigger than its land (Solstheim's is 192 by 192 cells of sea around a small island); sea squares should load and put you on the water.
 
 **A short freeze after typing the command**
 The search for an open spot fires many rays. In a cell crowded with rocks or buildings this can cause a short hitch. It is expected.
@@ -105,17 +129,23 @@ Remove the colon.
 **`jumpto save <name>: saved jumps aren't available`**
 Together with `jumpto: couldn't find the My Games folder for saved jumps`. The mod couldn't find where to keep its file. Check that SKSE writes its log in your `Documents\My Games\...\SKSE` folder (see the log section above).
 
-**`jumpto: <path> couldn't be read (<reason>); fix or remove it, saved jumps are off until then`**
-`jumps.json` is damaged. This often happens after a hand edit (a missing comma or bracket). The mod will not overwrite it. Fix the file, or move it away, and restart the game. See [[Saved jumps]]. (Until you restart, jumps you save are kept in memory only, and lost when you quit.)
+**`jumpto: <path> couldn't be read (<reason>). It is left as it is. Jumps you save now last until you quit the game; fix or remove the file and restart to keep them`**
+`jumps.json` is not JSON, or has no `jumps` object. This often happens after a hand edit (a missing comma or bracket). The mod will not overwrite it. Fix the file, or move it away, and restart the game. See [[Saved jumps]]. Until you restart, jumps you save (and delete) are kept in memory only, and lost when you quit.
 
-**`jumpto: saved for this session only: <reason>`**
-The jump was saved in memory, but writing the file failed. The reason is either `<path> couldn't be read, so it isn't overwritten` (the damaged file above) or `couldn't write <path>` (the folder or file is read-only, or the disk is full, or a program is blocking it).
+**`jumpto: skipped saved jump '<name>': <reason> (it stays in jumps.json as it is)`**
+One entry of `jumps.json` is damaged. The other jumps work. The mod keeps the damaged entry and writes it back unchanged whenever it saves; saving or deleting a jump with that name replaces or removes it. See [[Saved jumps]] ("Damaged entries").
+
+**`jumpto: saved for this session only: <reason>`** and **`jumpto: deleted for this session only: <reason>`**
+The change was made in memory, but writing the file failed. The reason is either `<path> couldn't be read, so it isn't overwritten` (the file that is not JSON, above) or `couldn't write <path>` (the folder or file is read-only, or the disk is full, or a program is blocking it).
 
 **`note: this cell or worldspace was created at runtime, so after a restart it may not be found again`**
 A warning after saving. Jumps in places that no plugin defines may not work after a restart or load order change.
 
-**`jumpto: saved '<name>'`** and **`jumpto: replaced '<name>'`**
+**`jumpto: saved '<name>'`**, **`jumpto: replaced '<name>'`** and **`jumpto: deleted '<name>'`**
 Not errors. Confirmations.
+
+**`jumpto deletejump <name>: needs a name (jumpto listjumps)`**
+Type the name of the jump to delete.
 
 **`jumpto: no saved jump is called '<name>' (jumpto listjumps)`**
 There is no such jump. Names ignore case but not spelling. Use `jumpto listjumps` to see what you have.
@@ -131,19 +161,19 @@ The mod that held the saved cell or worldspace is not in your game anymore (or i
 - `jumpto: going to <place>`: the jump has started.
 - `jumpto: in <cell>`: you have arrived in an interior.
 - `jumpto: placed ...`: you were put in an exterior spot.
-- `jumpto: back at x, y, z`: you were put at a saved spot.
+- `jumpto: at x, y, z`: you were put at a saved spot or marker (`back where you started:` after a failed jump).
 - `jumpto: landed; god mode off` and `jumpto: landed (god mode stays on, as it was before)`: finished.
 
 ## Known limits
 
 - **Alpha.** Expect bugs. Please report them at https://github.com/cecell/skyrim-blink-to/issues.
-- **Game versions.** Developed and tested on 1.6.1170. On 1.7.104 the DLL loads and its hooks install, but jumps have not been tested there. Other versions are untested. VR is not supported.
+- **Game versions.** Version 0.1 was developed and tested on 1.6.1170. Version 0.2's new way of entering other worldspaces (one complete destination handed to the game) has **not been tried in game on any version**; it was checked in the game's code on 1.6.1170 and 1.7.104. The Raven Rock, Whiterun gate, city and entrance destinations, the open cities handling (neither open cities mod has been tested), the return after a failed jump and the open sea landing are all untested in game. Before 1.6.1130 and on Special Edition, the older way is used. VR is not supported.
 - **Distant exterior cells can't be found by form ID.** The game only has an exterior cell's form while it is loaded. Use `X,Y`.
 - **Editor IDs need to be known to the game.** If a cell or worldspace's editor ID isn't found, use X,Y with a form ID for the worldspace.
 - **A short hitch** can happen when the mod searches a crowded cell for an open spot.
-- **Open sea** far from land can give a black screen, and the game may move you back.
-- **Walled cities are their own worldspaces.** Jumping to Whiterun's cell in Tamriel (such as `5,-3`) puts you in the empty version that is only meant to be seen from a distance. The real city is in `WhiterunWorld`.
-- **No delete command** for saved jumps. See [[Saved jumps]].
+- **Open sea** far from land should load (every Solstheim grid square has a cell) and puts you on the water. A grid square with no cell is refused.
+- **Walled cities are their own worldspaces.** Jumping to Whiterun's cell in Tamriel (such as `5,-3`) puts you in the empty version that is only meant to be seen from a distance. The real city is in `WhiterunWorld` (`jumpto WhiterunWorld`).
+- **Open cities mods, then removed.** A jump saved in Tamriel with an open cities mod, used after you removed the mod, lands in the hollow distant city. The mod does not fix that.
 - **Editing `jumps.json` while the game runs** has no effect, and the next save overwrites your edit.
-- **Reserved words.** A cell whose editor ID is exactly `whereami`, `save`, `back`, `listjumps` or `showjump` can only be reached by form ID.
+- **Reserved words.** A cell whose editor ID is exactly `whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump` or `removejump` can only be reached by form ID.
 - **Console only.** The command isn't available to scripts or other mods.

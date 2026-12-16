@@ -13,9 +13,12 @@ You type `jumpto` in the console (the `~` key), followed by where you want to go
 ```
 jumpto 5,-3
 jumpto 12,5:DLC2SolstheimWorld
+jumpto DLC2SolstheimWorld
 jumpto WhiterunBanneredMare
 jumpto 0x000133C6
 ```
+
+A worldspace without a cell takes you to its natural place: Raven Rock for Solstheim, Whiterun's gate for Tamriel, just inside the gate for the five cities, an entrance for any other.
 
 You can also remember a spot and come back to it later, facing the same way:
 
@@ -29,7 +32,7 @@ jumpto back my house
 The game's own commands are useful but blunt.
 
 - `coc <cell>` takes you to a cell by editor ID. For an exterior cell it puts you at a fixed spot that can be inside a rock, a tree or a building.
-- `cow <worldspace> <x> <y>` takes you to exterior coordinates in a worldspace. It has the same landing problem. It also can't enter a worldspace you haven't visited yet this session without a black screen.
+- `cow <worldspace> <x> <y>` takes you to exterior coordinates in a worldspace. It has the same landing problem. It also can't enter a worldspace you haven't visited yet this session without a black screen. `jumpto` hands the game a complete destination instead, so it does one normal loading screen into such a worldspace (new in 0.2, not yet tried in game).
 
 `jumpto` adds this:
 
@@ -37,7 +40,8 @@ The game's own commands are useful but blunt.
 - **A better landing spot.** In an exterior it looks for open, walkable ground near the middle of the cell and puts you a few units above it. See [[Where you land]].
 - **God mode while you fall.** You are protected from the jump until your feet touch the ground. Then your god mode setting goes back to what it was.
 - **It works from anywhere.** Including from inside an interior.
-- **Saved jumps.** Bookmark your exact position and heading, and use it from any character. See [[Saved jumps]].
+- **Saved jumps.** Bookmark your exact position and heading, and use it from any character; delete them with `jumpto deletejump`. A damaged entry in the file does not spoil the others. See [[Saved jumps]].
+- **Open cities.** With Open Cities Skyrim or SR Exterior Cities the city is in Tamriel; jumps to the city worldspace go to the same place in Tamriel. See [[Where you land]].
 - **Helpful messages.** The console tells you where you landed and why a jump failed. See [[Troubleshooting]].
 
 ## Requirements
@@ -48,9 +52,9 @@ The game's own commands are useful but blunt.
 
 Tested versions:
 
-- **Developed and tested on Skyrim 1.6.1170.**
-- **On 1.7.104** the DLL loads and its hooks install, but **jumps have not been tested there**.
-- Other SE and AE versions: untested.
+- **Version 0.1 was developed and tested on Skyrim 1.6.1170.** On 1.7.104 the DLL loads and its hooks install.
+- **Version 0.2's new way into other worldspaces has not been tried in game on any version.** It was checked in the game's code on 1.6.1170 and 1.7.104. The same goes for the worldspace-alone destinations and the open cities handling (neither open cities mod has been tested).
+- Other SE and AE versions: untested; before 1.6.1130 the older way in (a marker, then `cow`) is used.
 - **VR is not supported.**
 
 ## Building and installing
@@ -114,8 +118,8 @@ If nothing happens, or the console says the command is unknown, see [[Troublesho
 
 - [[I want to]]: a task index. Find the command for what you want to do.
 - [[Command reference]]: every form of `jumpto`, with arguments and sample output.
-- [[Saved jumps]]: names, the file, its format, sharing and deleting.
-- [[Where you land]]: how the landing spot is chosen, water, interiors, god mode and timeouts.
+- [[Saved jumps]]: names, the file, its format, damaged entries, sharing and deleting.
+- [[Where you land]]: how you get there, how the landing spot is chosen, water, open cities, interiors, god mode and timeouts.
 - [[Troubleshooting]]: every message the mod prints, what to do, the log file and the known limits.
 
 ## Feedback

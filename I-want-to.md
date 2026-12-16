@@ -16,7 +16,43 @@ Details: [[Command reference]] (section "Go by coordinates"), and [[Where you la
 jumpto 12,5:DLC2SolstheimWorld
 ```
 
-The part after the colon can be an editor ID or a form ID. Details: [[Command reference]]. Note that a worldspace's grid is much larger than its land, so aim for land ([[Troubleshooting]], "Black screen").
+The part after the colon can be an editor ID or a form ID. Details: [[Command reference]]. A worldspace's grid is much larger than its land, so aim for land, or expect open sea ([[Where you land]], "Water"). A grid square that has no cell at all gives `jumpto: <worldspace> has no cell <x>,<y>` and you stay where you are.
+
+## Go to Solstheim
+
+```
+jumpto DLC2SolstheimWorld
+```
+
+Takes you to Raven Rock, facing the way the fast travel marker faces, from anywhere, also when you are already on Solstheim. Details: [[Command reference]] (section "Go to a worldspace without naming a cell").
+
+## Go to Tamriel
+
+```
+jumpto Tamriel
+```
+
+Takes you to the road in front of Whiterun's gate, facing the gate.
+
+## Go to Whiterun, or another city
+
+```
+jumpto WhiterunWorld
+jumpto SolitudeWorld
+jumpto WindhelmWorld
+jumpto RiftenWorld
+jumpto MarkarthWorld
+```
+
+Takes you just inside the city's gate. With an open cities mod, the city is in Tamriel and the mod takes you to the same place there ([[Where you land]], "Open cities mods").
+
+## Go to the entrance of any other worldspace
+
+```
+jumpto <worldspace editor ID>
+```
+
+The mod looks for a load door that leads into that worldspace and puts you where it would. If it finds none it asks for a cell: `jumpto: which cell of <worldspace>? Add X,Y`.
 
 ## Go inside an interior by editor ID
 
@@ -80,7 +116,11 @@ The console says `replaced`. Details: [[Saved jumps]].
 
 ## Delete a saved jump
 
-There is no command for it. You remove the entry from `jumps.json` with the game closed. Step by step: [[Saved jumps]] (section "Deleting a saved jump").
+```
+jumpto deletejump my house
+```
+
+`removejump` does the same. Details: [[Saved jumps]] and [[Command reference]] (section "deletejump").
 
 ## Share saved jumps, or use them with another character
 

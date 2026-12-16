@@ -1,6 +1,6 @@
 # Saved jumps
 
-A saved jump is a bookmark. It remembers your exact position, which way you were facing, and which cell and worldspace you were in. You make one with `jumpto save <name>` and use it with `jumpto back <name>`. The other commands for them are `jumpto listjumps` and `jumpto showjump`. All of them are in the [[Command reference]].
+A saved jump is a bookmark. It remembers your exact position, which way you were facing, and which cell and worldspace you were in. You make one with `jumpto save <name>` and use it with `jumpto back <name>`. The other commands for them are `jumpto listjumps`, `jumpto showjump` and `jumpto deletejump`. All of them are in the [[Command reference]].
 
 Saved jumps are not part of your save games. They are shared by all your characters and all your saves.
 
@@ -24,17 +24,18 @@ It is a plain text file. You can open it in Notepad.
 
 ## When the file is read and written
 
-- The file is read the first time you use any saved-jump command in a game session (`save`, `back`, `listjumps` or `showjump`). It is then kept in memory.
-- Every `jumpto save` writes the whole file again from memory.
+- The file is read the first time you use any saved-jump command in a game session (`save`, `back`, `listjumps`, `showjump` or `deletejump`). It is then kept in memory.
+- Every `jumpto save` and `jumpto deletejump` writes the whole file again from memory.
 - So if you edit the file while the game is running, the game does not notice, and your next `jumpto save` overwrites your edit. **Close the game before editing the file.**
 - If the file is missing, that is fine: you simply have no saved jumps.
-- If the file can't be read (for example a typo broke the JSON), the console says so and the mod never overwrites it:
+- If the file is not JSON at all (for example a typo broke it badly), the console says so and the mod never overwrites it:
 
 ```
-jumpto: <path> couldn't be read (<reason>); fix or remove it, saved jumps are off until then
+jumpto: <path> couldn't be read (<reason>). It is left as it is. Jumps you save now last until you quit the game; fix or remove the file and restart to keep them
 ```
 
-  In practice you can still save and use jumps during that game session, but they are not written to disk (you see `jumpto: saved for this session only: ...`). Fix or remove the file and restart the game.
+  Saved jumps still work in that game session, but they are not written to disk (you see `jumpto: saved for this session only: ...`). Fix or remove the file and restart the game.
+- If only some entries are damaged, see "Damaged entries" below: the rest of the file is used.
 
 ## What is in the file
 
@@ -77,7 +78,19 @@ What each field means:
 - `saved`: when it was saved, in local time. This is only shown to you.
 - `version`: always 1.
 
-For a jump to load, an entry needs `position` and `cell`; an exterior also needs `world` and `cellXY`. `heading`, `interior`, `saved` and the parts of `cell`/`world` are optional (they default to 0, false, empty). If any one entry is broken, the whole file counts as unreadable.
+For a jump to load, an entry needs `position` and `cell`; an exterior also needs `world` and `cellXY`. `heading`, `interior`, `saved` and the parts of `cell`/`world` are optional (they default to 0, false, empty). The file itself must be JSON with a `jumps` object; if it isn't, it counts as unreadable (above).
+
+## Damaged entries
+
+One broken entry does not make the file unreadable. When the file is first read, every good entry is loaded. Each entry the mod can't use is skipped, and the console and log say which and why:
+
+```
+jumpto: skipped saved jump 'old camp': [json.exception.out_of_range.403] key 'position' not found (it stays in jumps.json as it is)
+```
+
+The skipped entry is not lost. The mod keeps its raw JSON and writes it back into the file every time it saves, so you can fix it by hand later (with the game closed). The values are kept; only the layout of the file may change. `jumpto listjumps` adds a line saying how many entries are being kept as they are.
+
+A damaged entry does not show up in `listjumps` or work with `back`. If you `save` a jump under its name, the new jump replaces the damaged entry. `jumpto deletejump <name>` removes it.
 
 ## Independent of load order
 
@@ -107,7 +120,13 @@ Forms created while the game was running (not by a plugin) are saved without a p
 
 ## Deleting a saved jump
 
-There is no command to delete a jump. Edit the file:
+```
+jumpto deletejump <name>
+```
+
+(also `removejump`) removes the jump and writes the file. The name is matched ignoring case. Console: `jumpto: deleted '<name>'`; an unknown name gives `jumpto: no saved jump is called '<name>' (jumpto listjumps)`.
+
+Deleting by hand is only for when the mod can't do it, for example because the file is not readable as JSON. Edit the file:
 
 1. Quit the game.
 2. Make a copy of `jumps.json` first, just in case.
@@ -115,7 +134,7 @@ There is no command to delete a jump. Edit the file:
 4. Delete the whole entry: from the line with its name in quotes (for example `"my house": {`) down to its closing `}`. Include the comma that separates it from its neighbour, so there is no comma left dangling after the last entry.
 5. Save the file, and start the game.
 
-If you break the JSON, the mod prints the "couldn't be read" message the next time you use a saved-jump command and leaves your file alone. Fix it, or put your copy back.
+If you break the JSON so badly that it is no longer JSON, the mod prints the "couldn't be read" message the next time you use a saved-jump command and leaves your file alone. Fix it, or put your copy back.
 
 ## Replacing a jump
 
