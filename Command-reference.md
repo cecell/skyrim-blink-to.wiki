@@ -1,6 +1,6 @@
 # Command reference
 
-Everything starts with `jumpto`, typed in the console. The word `jumpto` and all the sub-commands (`whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump`, `removejump`, `places`, `reset`, `help`) can be written in any case.
+Everything starts with `jumpto`, typed in the console. The word `jumpto` and all the sub-commands (`whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump`, `removejump`, `places`, `reset`, `npc`, `npcs`, `help`) can be written in any case.
 
 Every message the mod prints appears in the console and is also written to the log file (see [[Troubleshooting]]). Messages start with `jumpto:`. Most sample output below uses invented values. Those are marked as examples.
 
@@ -13,6 +13,9 @@ Quick list:
 | `jumpto X,Y[:worldspace]` | go to an exterior cell by grid coordinates |
 | `jumpto <cell>[:worldspace]` | go to a cell by form ID or editor ID |
 | `jumpto <place>` | go to a place by its name: `whiterun`, `winterhold`, `raven rock`, or any map marker's name (see [[Places]]) |
+| `jumpto <person>` | go to a person by name (see [[People]]) |
+| `jumpto npc <name> [--N--\|nearest] [force]` | go to a person; `--N--` picks from the list, `force` goes even if they are disabled |
+| `jumpto npcs [text]` | list people, 20 per page; `next` and `prev` |
 | `jumpto places [text]` | list the built-in places, and map markers matching text |
 | `jumpto reset <place>` | give a place back its default spot |
 | `jumpto reset all` | give every overridden place back its default |
@@ -96,9 +99,26 @@ jumpto bleak falls barrow
 
 Places have their own page: [[Places]]. In short: the five cities take you just inside the gate, the towns and villages to their map marker's fast travel target, any other map marker by its displayed name to its fast travel target. Names ignore case, spaces, hyphens and apostrophes. `jumpto save <place name>` makes your own spot for the place, `jumpto reset <place name>` brings the default back.
 
-Order in which `jumpto <text>` is tried: X,Y; your own spot for a place; a built-in place; a cell by form ID or editor ID; a map marker by name; a worldspace alone.
+Order in which `jumpto <text>` is tried: X,Y; your own spot for a place; a built-in place; a cell by form ID or editor ID; a map marker by name; a person by name; a worldspace alone.
 
 Messages: `jumpto: going to <place>`, `jumpto: using your own '<name>'`, `jumpto: <place> is in <plugin>, which isn't loaded`, `jumpto: there is also a marker called '<name>' in <worldspace> (<form ID>)`.
+
+## npc and npcs
+
+```
+jumpto npc <name>
+jumpto npc <name> --N--
+jumpto npc <name> nearest
+jumpto npc <name> force
+jumpto npc <8-digit form ID>
+jumpto npcs [text]
+jumpto npcs next
+jumpto npcs prev
+```
+
+`jumpto <name>` does the same as `jumpto npc <name>` when nothing earlier in the order matches; `npc` searches only people. Several people matching give a numbered list; `--N--` picks one; `nearest` takes the nearest; `force` goes to a disabled person's spot. `npcs` lists people (unique ones, or those matching the text), 20 per page. Everything about matching, arriving and the messages is on [[People]].
+
+Messages: `jumpto: <name> is in <place>`, `jumpto: <N> people match '<text>'; pick one with 'jumpto npc <text> --N--'`, `jumpto: there is no number <N>; <M> people match`, `jumpto: nobody is called '<text>' (jumpto npcs <text> lists matching people)`, `jumpto: <name> isn't in the world right now (disabled); ...`, `jumpto: <name> isn't here now; this is where they're placed`, `jumpto: beside <name> (...)`.
 
 ## places
 
@@ -189,7 +209,7 @@ jumpto: <cell> is in <its worldspace>, not <the one you gave>
 
 If the cell has no coordinates or no worldspace: `jumpto: <cell> is an exterior cell without coordinates or worldspace`.
 
-**Words you can't use as an editor ID.** The first word of the line is checked for the sub-commands `whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump`, `removejump`, `places` and `reset` before anything else. A cell whose editor ID is exactly one of those words can only be reached by its form ID.
+**Words you can't use as an editor ID.** The first word of the line is checked for the sub-commands `whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump`, `removejump`, `places`, `reset`, `npc` and `npcs` before anything else. A cell whose editor ID is exactly one of those words can only be reached by its form ID.
 
 ## whereami
 

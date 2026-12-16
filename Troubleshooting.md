@@ -47,6 +47,21 @@ You typed a colon and nothing after it. Remove the colon or add a worldspace.
 **`jumpto: '<text>' isn't X,Y, a place or map marker name, and no cell has that form ID or editor ID`**
 `<text>` is not coordinates, not a built-in place, not a cell, not the name of any map marker and not a worldspace. Check the spelling; `jumpto places <part of the name>` searches the places and map markers.
 
+**`jumpto: nobody is called '<text>' (jumpto npcs <text> lists matching people)`**
+No person's name matches the text in any of the three ways (whole name, whole words, beginning of words). People are the actors in memory plus the placed actors of your load order. If the plugin reading has not finished you get `jumpto: the plugins are still being read for people who aren't in memory; using the actors in memory for now`: wait a few seconds and try again. Leveled placements have no name until they are loaded.
+
+**`jumpto: <N> people match '<text>'; pick one with 'jumpto npc <text> --N--'`**
+Not an error: several people match and none of them is the one enabled, living, unique actor. Pick from the list with `--N--` or `nearest`. See [[People]].
+
+**`jumpto: <name> isn't in the world right now (disabled); 'jumpto npc <name> force' goes to their spot anyway`**
+The person starts disabled (a quest has not enabled them) or is in a holding cell. Add `force` to go to their spot anyway.
+
+**`jumpto: <name> isn't here now; this is where they're placed`**
+You went to the cell where the plugin places them, but they are not there now (moved, killed and cleaned up, or replaced by a mod). You are put at their placed spot.
+
+**`jumpto: the plugins are still being read for people who aren't in memory; using the actors in memory for now`**
+The mod reads the placed actors of your load order in the background after the game starts; it was not finished yet. The log has the time it took (`placed actors read in ... ms`) and the counts.
+
 **`jumpto: <place> is in <plugin>, which isn't loaded`**
 The place belongs to a plugin that isn't in your load order (Raven Rock, Skaal Village and Tel Mithryn need Dragonborn.esm).
 
@@ -178,6 +193,7 @@ The mod that held the saved cell or worldspace is not in your game anymore (or i
 
 ## Known limits
 
+- **Plugin reading.** Since 0.4 the DLL reads the plugin files in your Data folder itself, with skqe linked in, to find placed actors (it only reads). If a plugin cannot be read the log says so (`jumpto: <plugin>: ...`) and its people are missing.
 - **Alpha.** Expect bugs. Please report them at https://github.com/cecell/skyrim-blink-to/issues.
 - **Game versions.** Version 0.1 was developed and tested on 1.6.1170. Version 0.2's new way of entering other worldspaces (one complete destination handed to the game) has **not been tried in game on any version**; it was checked in the game's code on 1.6.1170 and 1.7.104. The Raven Rock, Whiterun gate, city and entrance destinations, the open cities handling (neither open cities mod has been tested), the return after a failed jump and the open sea landing are all untested in game. Before 1.6.1130 and on Special Edition, the older way is used. VR is not supported.
 - **Distant exterior cells can't be found by form ID.** The game only has an exterior cell's form while it is loaded. Use `X,Y`.

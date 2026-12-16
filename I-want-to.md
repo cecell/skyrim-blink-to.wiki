@@ -10,6 +10,35 @@ jumpto 5,-3
 
 Details: [[Command reference]] (section "Go by coordinates"), and [[Where you land]].
 
+## Go to a person by name
+
+```
+jumpto lydia
+jumpto teldryn sero
+jumpto npc ulfric
+```
+
+You arrive about 120 units in front of them, facing them. Details: [[People]].
+
+## Find out where someone is
+
+```
+jumpto npcs ulfric
+jumpto npcs
+```
+
+Lists matching people with their place and your distance to them (`jumpto npcs` alone lists the unique people, 20 per page; `jumpto npcs next` for the next page). Details: [[People]] ("Listing people").
+
+## Choose between people with the same name
+
+```
+jumpto npc guard
+jumpto npc guard --2--
+jumpto npc bandit nearest
+```
+
+The first prints a numbered list, nearest first; `--2--` picks number 2 from it; `nearest` takes the nearest. Details: [[People]].
+
 ## Go to a city or town by name
 
 ```

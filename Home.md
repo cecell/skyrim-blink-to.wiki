@@ -13,6 +13,7 @@ You type `jumpto` in the console (the `~` key), followed by where you want to go
 ```
 jumpto 5,-3
 jumpto whiterun
+jumpto lydia
 jumpto raven rock
 jumpto bleak falls barrow
 jumpto 12,5:DLC2SolstheimWorld
@@ -44,6 +45,7 @@ The game's own commands are useful but blunt.
 - **God mode while you fall.** You are protected from the jump until your feet touch the ground. Then your god mode setting goes back to what it was.
 - **It works from anywhere.** Including from inside an interior.
 - **Places by name.** `jumpto whiterun`, `jumpto winterhold`, `jumpto shors stone`: the five cities, the towns and villages and three places on Solstheim are built in, and any map marker's name works. Save your own spot under a place's name to override it, and `jumpto reset` brings the default back. See [[Places]].
+- **People by name.** `jumpto lydia`, `jumpto teldryn sero`: you arrive beside them, facing them. The mod reads the placed actors of your load order for people whose cells are not loaded. See [[People]].
 - **Saved jumps.** Bookmark your exact position and heading, and use it from any character; delete them with `jumpto deletejump`. A damaged entry in the file does not spoil the others. See [[Saved jumps]].
 - **Open cities.** With Open Cities Skyrim or SR Exterior Cities the city is in Tamriel; jumps to the city worldspace go to the same place in Tamriel. See [[Where you land]].
 - **Helpful messages.** The console tells you where you landed and why a jump failed. See [[Troubleshooting]].
@@ -54,7 +56,7 @@ The game's own commands are useful but blunt.
 - [SKSE64](https://skse.silverlock.org/)
 - [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)
 
-Version 0.3 (places by name) has not been tried in game.
+Versions 0.3 (places by name) and 0.4 (people by name) have not been tried in game.
 
 Tested versions:
 
@@ -124,6 +126,7 @@ If nothing happens, or the console says the command is unknown, see [[Troublesho
 
 - [[I want to]]: a task index. Find the command for what you want to do.
 - [[Command reference]]: every form of `jumpto`, with arguments and sample output.
+- [[People]]: going to a person by name, choosing between people with the same name, listing people.
 - [[Places]]: places by name, map markers, your own spot for a place, going back to the default.
 - [[Saved jumps]]: names, the file, its format, damaged entries, sharing and deleting.
 - [[Where you land]]: how you get there, how the landing spot is chosen, water, open cities, interiors, god mode and timeouts.

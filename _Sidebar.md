@@ -4,6 +4,7 @@
 - [[I want to]]
 - [[Command reference]]
 - [[Places]]
+- [[People]]
 - [[Saved jumps]]
 - [[Where you land]]
 - [[Troubleshooting]]

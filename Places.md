@@ -42,7 +42,8 @@ If several markers have the same name, the one in your worldspace is used, else 
 3. a built-in place
 4. a cell by form ID or editor ID
 5. a map marker by its name (your own spot for it, if you have saved one)
-6. a worldspace alone (Solstheim: Raven Rock, and so on; see [[Command reference]])
+6. a person by name (see [[People]])
+7. a worldspace alone (Solstheim: Raven Rock, and so on; see [[Command reference]])
 
 So a built-in place wins over a cell with the same editor ID. In the base game and its DLC three cells are named like a place: `Riverwood` (009732), `Whiterun` (009655) and `Kynesgrove` (00B580). `jumpto riverwood` now goes to the town; `jumpto 00009732` (the form ID) still reaches the cell. Mods can add more such names.
 
