@@ -1,0 +1,291 @@
+# Command reference
+
+Everything starts with `jumpto`, typed in the console. The word `jumpto` and all the sub-commands (`whereami`, `save`, `back`, `listjumps`, `showjump`, `help`) can be written in any case.
+
+Every message the mod prints appears in the console and is also written to the log file (see [[Troubleshooting]]). Messages start with `jumpto:`. Most sample output below uses invented values. Those are marked as examples.
+
+You need a loaded game. On the main menu you get `jumpto: load a game first`.
+
+Quick list:
+
+| Command | What it does |
+| --- | --- |
+| `jumpto X,Y[:worldspace]` | go to an exterior cell by grid coordinates |
+| `jumpto <cell>[:worldspace]` | go to a cell by form ID or editor ID |
+| `jumpto whereami` | show where you are |
+| `jumpto save <name>` | remember where you are |
+| `jumpto back <name>` | go back to a saved spot |
+| `jumpto listjumps [text]` | list saved jumps |
+| `jumpto showjump <name>` | show where a saved jump is |
+| `jumpto help` | show the syntax |
+
+There is no command to delete a saved jump. See [[Saved jumps]] for how to remove one by editing the file.
+
+## Writing form IDs, coordinates and worldspaces
+
+**Form IDs** are 1 to 8 hex digits, in any case, with or without `0x`. All of these mean the same form: `3C`, `3c`, `0000003C`, `0x3c`, `0x0000003C`. Nothing else is accepted (no `-`, no `+`, no spaces inside).
+
+A form ID includes the load order slot of its plugin, so the same mod's form can have a different ID on another setup. Vanilla forms (for example `000133C6`) are the same everywhere. Editor IDs don't have this problem.
+
+**Coordinates** are two whole numbers separated by a comma, the same grid numbers `cow` and the map use. Each must be from -1000 to 1000. Spaces around the numbers are fine: `5,-3` and ` 5 , -3 ` are the same. Decimals are not accepted.
+
+**Worldspace**: a form ID or an editor ID, after a colon. Example: `5,-3:Tamriel` or `5,-3:0x3C`. Worldspace editor IDs and interior cell editor IDs are matched ignoring case. Spaces around the colon are fine.
+
+## Go by coordinates
+
+```
+jumpto X,Y
+jumpto X,Y:worldspace
+```
+
+Goes to the exterior cell at grid position X,Y.
+
+- **Without a worldspace**, X,Y is taken in the worldspace you are standing in. If you are in an interior, it is taken in Tamriel (form ID `0000003C`).
+- **With a worldspace**, X,Y is taken in that worldspace, even if it is a different one from where you are (for example Solstheim).
+
+Examples:
+
+```
+jumpto 5,-3
+jumpto 5,-3:Tamriel
+jumpto 5,-3:0x3C
+jumpto 12,5:DLC2SolstheimWorld
+```
+
+Sample output (position numbers are an example):
+
+```
+jumpto: going to Tamriel cell 5,-3
+jumpto: placed 91 units from the cell's center, on the ground at 22464, -10304, 1203
+jumpto: landed; god mode off
+```
+
+A name followed by a quoted name, such as `WhiterunBanneredMare "The Bannered Mare"`, means the form has an editor ID and a display name. If it has no editor ID, its 8-digit form ID is shown instead.
+
+The second line says how far you ended up from the cell's center, what you are standing on (`the ground`, `a structure`, `a tree`, `an object` or `the water`), and your coordinates. If no open spot was found it adds `(no open spot found; this is the highest point nearest the center)`. See [[Where you land]].
+
+If the target is in another worldspace, or you start in an interior, the mod first moves you into that worldspace and then on to the cell. This can take a while and shows a loading screen. The log file records the waiting progress every 2 seconds; the console does not.
+
+Problems with this form:
+
+- `jumpto: no worldspace has the form ID or editor ID 'xyz'` (the part after the colon wasn't found)
+- `jumpto: nothing after ':' (a worldspace form ID or editor ID)` (you typed a colon and nothing after it)
+- `jumpto: worldspace 00012345 has no editor ID, which the game needs to move you there`
+
+## Go by form ID or editor ID
+
+```
+jumpto <cell form ID or editor ID>
+jumpto <cell form ID or editor ID>:worldspace
+```
+
+Goes to a cell that you name. It can be an interior or an exterior.
+
+Examples:
+
+```
+jumpto WhiterunBanneredMare
+jumpto 0x000133C6
+jumpto 000133C6
+```
+
+The mod first tries your text as a form ID. If no cell has that ID, it tries it as an editor ID. If neither works:
+
+```
+jumpto: 'Nowhere' isn't X,Y, and no cell has that form ID or editor ID
+```
+
+If what you typed looks like a form ID, it adds `(an exterior cell's form only exists while it's loaded: use its X,Y)`. The game only keeps an exterior cell's form in memory while that cell is loaded. So a distant exterior cell can't be found by form ID. Use its X,Y instead.
+
+**Interiors.** You are taken to where the game's own `coc` would put you. Output (example):
+
+```
+jumpto: going to WhiterunBanneredMare "The Bannered Mare"
+jumpto: in WhiterunBanneredMare "The Bannered Mare"
+jumpto: landed; god mode off
+```
+
+If you add a worldspace to an interior, it is ignored, with a message:
+
+```
+jumpto: WhiterunBanneredMare "The Bannered Mare" is an interior; the worldspace is ignored
+```
+
+**Exteriors.** A cell found by name is always taken in its own worldspace, and then handled like the coordinates form. If you give a worldspace that does not match, you get:
+
+```
+jumpto: <cell> is in <its worldspace>, not <the one you gave>
+```
+
+If the cell has no coordinates or no worldspace: `jumpto: <cell> is an exterior cell without coordinates or worldspace`.
+
+**Words you can't use as an editor ID.** The first word of the line is checked for the sub-commands `whereami`, `save`, `back`, `listjumps` and `showjump` before anything else. A cell whose editor ID is exactly one of those words can only be reached by its form ID.
+
+## whereami
+
+```
+jumpto whereami
+```
+
+Prints your position, your cell, your worldspace (exteriors) and a `jumpto` line that brings you back to this cell. It does not save anything.
+
+In an exterior (the form IDs and numbers are examples):
+
+```
+whereami:
+  22592, -10176, -3601
+  cell 5,-3
+  cell 0000ABCD
+  world 0000003C Tamriel
+  jumpto 5,-3:0000003C
+```
+
+The `cell` line with the form ID also shows the cell's editor ID after it, if it has one. The numbers on the first line are your X, Y and Z, rounded.
+
+In an interior (example):
+
+```
+whereami:
+  1500, -320, 64
+  cell 000133C6 RiverwoodSleepingGiantInn
+  jumpto 000133C6
+```
+
+Note that the `jumpto` line uses a form ID that depends on your load order. For a bookmark that survives load order changes, use `jumpto save` (see [[Saved jumps]]).
+
+`whereami` takes no extra words. If you add some, the line is read as a cell name and you get the "isn't X,Y" message.
+
+## save
+
+```
+jumpto save <name>
+```
+
+Remembers your position, heading, cell and worldspace under a name. Everything after `save` is the name, so `jumpto save my house` saves the name `my house`.
+
+Name rules:
+
+- 1 to 64 characters (the code counts bytes, so accented or non-English letters may count as more than one)
+- no `:`
+- no control characters
+- spaces at the start and end are removed
+- capital letters are kept as you typed them, but matching ignores case: `My House` and `my house` are the same jump
+
+Saving a name that already exists replaces it.
+
+Output:
+
+```
+jumpto: saved 'my house'
+jumpto: replaced 'my house'
+```
+
+If the cell or worldspace was created while the game was running (not by a plugin), you also get:
+
+```
+  note: this cell or worldspace was created at runtime, so after a restart it may not be found again
+```
+
+Errors:
+
+- `jumpto save <name>: needs a name`
+- `jumpto save <name>: the name is longer than 64 characters`
+- `jumpto save <name>: a name can't contain ':' or control characters`
+- `jumpto save <name>: saved jumps aren't available` (the My Games folder couldn't be found)
+- `jumpto: saved for this session only: <reason>` (the jump is remembered until you quit the game, but the file couldn't be written)
+
+## back
+
+```
+jumpto back <name>
+```
+
+Takes you to the exact spot you saved, facing the way you were facing. It does not search for an open spot. The name is matched ignoring case.
+
+What happens:
+
+1. The mod goes to the saved cell (it moves you into the saved worldspace first if needed, as described under [[Where you land]]).
+2. When the cell has loaded, you are placed at the saved spot, 8 units higher so you don't end up under the floor, and turned to the saved heading.
+
+Output (example):
+
+```
+jumpto: going to Tamriel cell 5,-3
+jumpto: back at 22592, -10176, -3601
+jumpto: landed; god mode off
+```
+
+For an interior the first line is `jumpto: going to <cell>`.
+
+Errors:
+
+- `jumpto: no saved jump is called 'name' (jumpto listjumps)`
+- `jumpto: the cell of 'name' isn't in this game (...)` (an interior whose plugin or cell can't be found)
+- `jumpto: the worldspace of 'name' isn't in this game (...)`
+
+The part in brackets says what was saved, for example `not in this game: 0133C6 in SomeMod.esp SomeEditorID`.
+
+## listjumps
+
+```
+jumpto listjumps
+jumpto listjumps <text>
+```
+
+Lists your saved jumps, sorted ignoring case. With text, it lists only those whose name contains the text (ignoring case).
+
+Output (names and values are examples):
+
+```
+jumpto: 3 saved jumps
+  my house         5,-3 Tamriel
+  Riverwood inn    RiverwoodSleepingGiantInn
+  solstheim camp   12,5 DLC2SolstheimWorld
+```
+
+Each line shows the name, then where it is. For an interior that is the cell's editor ID (or `cell 0133C6 in SomeMod.esp` when it has none). For an exterior it is the cell's X,Y and the worldspace's editor ID (or its plugin name when it has none).
+
+Other outputs:
+
+- `jumpto: 1 saved jump` (singular)
+- `jumpto: no saved jumps yet (jumpto save <name>)`
+- `jumpto: no saved jump has 'text' in its name`
+
+## showjump
+
+```
+jumpto showjump <name>
+```
+
+Shows the details of one saved jump: its name as saved, position, cell, worldspace and when it was saved. Output (example):
+
+```
+my house
+  22592, -10176, -3601
+  cell 5,-3
+  cell 0000ABCD
+  world 0000003C Tamriel
+  saved 2026-12-01 18:30
+```
+
+If a form isn't in your game, the line says so instead, for example `world not in this game: 000800 in SomeMod.esm SomeWorld`. The saved time is your local time, to the minute.
+
+Unlike `whereami`, this does not print a `jumpto` line.
+
+If the name is unknown: `jumpto: no saved jump is called 'name' (jumpto listjumps)`.
+
+## help
+
+```
+jumpto help
+jumpto ?
+jumpto
+```
+
+All three print the syntax summary in the console. Typing `jumpto` with nothing after it does the same.
+
+## Other things all jumps do
+
+- **God mode** is turned on when the jump starts and turned off when you land. If you already had it on (`tgm`), it stays on. See [[Where you land]].
+- **One at a time.** If you type a second `jumpto` while one is still running, the new one takes over, and your original god mode setting is kept.
+- **Only the console.** `jumpto` is a console command. It is not a script function and isn't available from other mods.

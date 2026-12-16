@@ -1,0 +1,149 @@
+# Troubleshooting
+
+This page lists every message the mod can print, in plain terms, and what to do. In the messages, `<...>` stands for text that changes (a name, a number, a form).
+
+First, the basics.
+
+## The log file
+
+Everything the mod prints in the console is also written to its log file:
+
+```
+Documents\My Games\Skyrim Special Edition\SKSE\SKQEBetterCOC.log
+```
+
+It also has extra lines that the console does not show, such as a status line every 2 seconds while a jump waits. When you report a problem, please attach it (see [Feedback](Home#feedback)).
+
+The first line looks like `SKQEBetterCOC v<version> loaded, game version <version>`. If that line is missing, the plugin did not load at all. SKSE's own log (`skse64.log`, in the same folder) says why. Check that SKSE and Address Library are installed for your game version.
+
+## The console says the command is unknown, or nothing happens
+
+The mod listens for `jumpto` by hooking the console. Look in the log for one of these:
+
+- `Console hook installed for 'jumpto' (verified Script::CompileAndRun)`: all fine.
+- `Console hook installed for 'jumpto' (chained after another mod's hook)`: also fine. Another mod hooks the console too, and works alongside this one.
+- `Console hook not installed: expected a call at <address>, found byte <value>`: the game's code isn't what the mod expects. This usually means a game version the mod doesn't know. It was built for 1.6.1170, and tested only there. Please report it with your game version.
+- `Console hook not installed: the call at <address> goes to <address>, not Script::CompileAndRun (<address>)`: same kind of problem, or a mod that changes the console in a way the mod doesn't recognise. Report it.
+- `Failed to register the SKSE message listener`: the hook was never attempted. Report it.
+
+If there is no `Console hook` line at all, the hook never ran. Check the first-line advice above.
+
+Also: `jumpto` only works as a console command typed on its own line, starting with the word `jumpto`.
+
+## Messages from the command
+
+**`jumpto: load a game first`**
+You are on the main menu or in a loading state. Load a save and try again.
+
+**The syntax list (from `jumpto`, `jumpto help` or `jumpto ?`)**
+Not an error. It is the help.
+
+**`jumpto: no worldspace has the form ID or editor ID '<text>'`**
+The part after the `:` isn't a worldspace in your game. Check the spelling. Try `Tamriel` or `DLC2SolstheimWorld`, or a form ID like `0x3C`. Form IDs of modded worldspaces depend on your load order. The editor ID doesn't.
+
+**`jumpto: nothing after ':' (a worldspace form ID or editor ID)`**
+You typed a colon and nothing after it. Remove the colon or add a worldspace.
+
+**`jumpto: '<text>' isn't X,Y, and no cell has that form ID or editor ID`**
+What you typed isn't two coordinates, and no cell matches it. Check the spelling, or type X,Y. If the text looks like a form ID, the message adds `(an exterior cell's form only exists while it's loaded: use its X,Y)`. Exterior cells can only be found by form ID while they are loaded, so use `X,Y` (see `jumpto whereami` for the numbers). Coordinates must be whole numbers from -1000 to 1000.
+
+**`jumpto: <cell> is an interior; the worldspace is ignored`**
+Not an error. You gave a worldspace with an interior cell. The jump continues.
+
+**`jumpto: <cell> is in <worldspace>, not <worldspace>`**
+The exterior cell you named lies in another worldspace than the one after your colon. Remove the colon part, or use the right worldspace.
+
+**`jumpto: <cell> is an exterior cell without coordinates or worldspace`**
+The game has no grid position for that cell. Use `X,Y:worldspace` instead.
+
+**`jumpto: worldspace <id> has no editor ID, which the game needs to move you there`**
+The jump uses the game's `cow` command, and that command needs a worldspace editor ID. This worldspace has none in memory, so the mod can't go there.
+
+**`jumpto: the worldspace isn't loaded`**
+The worldspace for the jump could not be found (for example Tamriel when starting from an interior). Report it with the log.
+
+**`jumpto: couldn't run '<command>'`**
+The mod could not make the game run its own `cow` command. Report it.
+
+**`jumpto: the game couldn't move you into that cell`**
+The game refused the move into an interior. Try another cell, and report it if it is a normal one.
+
+## Messages while a jump runs
+
+**`jumpto: couldn't enter <worldspace> within 60 seconds; staying where the game put you`**
+Moving into another worldspace took too long. Try again. If it keeps happening, send the log: its status lines show what the game was doing.
+
+**`jumpto: the cell didn't load within 60 seconds; staying where the game put you`**
+The cell never became ready (loaded with collision). Same advice.
+
+**`jumpto: the cell has no collision loaded; staying where the game put you`**
+The cell was there, but the game had no collision for it. Try again.
+
+**`jumpto: no ground found in the cell; staying where the game put you`**
+The search found nothing to stand on anywhere in the cell. Often this is open sea. See [[Where you land]].
+
+**`(no open spot found; this is the highest point nearest the center)`**
+Added to the `placed` message. Not an error. The cell had no open, flat spot, so you were put on the highest surface near the center. Check where you are. You may be on a roof or a tree.
+
+**Black screen, then back where you started**
+Likely a cell in the open sea far from land. A worldspace's grid is far bigger than its land (Solstheim's is 192 by 192 cells of sea around a small island). Pick coordinates on land.
+
+**A short freeze after typing the command**
+The search for an open spot fires many rays. In a cell crowded with rocks or buildings this can cause a short hitch. It is expected.
+
+## Messages about saved jumps
+
+**`jumpto save <name>: needs a name`**
+Type a name after `save`.
+
+**`jumpto save <name>: the name is longer than 64 characters`**
+Use a shorter name.
+
+**`jumpto save <name>: a name can't contain ':' or control characters`**
+Remove the colon.
+
+**`jumpto save <name>: saved jumps aren't available`**
+Together with `jumpto: couldn't find the My Games folder for saved jumps`. The mod couldn't find where to keep its file. Check that SKSE writes its log in your `Documents\My Games\...\SKSE` folder (see the log section above).
+
+**`jumpto: <path> couldn't be read (<reason>); fix or remove it, saved jumps are off until then`**
+`jumps.json` is damaged. This often happens after a hand edit (a missing comma or bracket). The mod will not overwrite it. Fix the file, or move it away, and restart the game. See [[Saved jumps]]. (Until you restart, jumps you save are kept in memory only, and lost when you quit.)
+
+**`jumpto: saved for this session only: <reason>`**
+The jump was saved in memory, but writing the file failed. The reason is either `<path> couldn't be read, so it isn't overwritten` (the damaged file above) or `couldn't write <path>` (the folder or file is read-only, or the disk is full, or a program is blocking it).
+
+**`note: this cell or worldspace was created at runtime, so after a restart it may not be found again`**
+A warning after saving. Jumps in places that no plugin defines may not work after a restart or load order change.
+
+**`jumpto: saved '<name>'`** and **`jumpto: replaced '<name>'`**
+Not errors. Confirmations.
+
+**`jumpto: no saved jump is called '<name>' (jumpto listjumps)`**
+There is no such jump. Names ignore case but not spelling. Use `jumpto listjumps` to see what you have.
+
+**`jumpto: no saved jumps yet (jumpto save <name>)`** and **`jumpto: no saved jump has '<text>' in its name`**
+Your list is empty, or nothing matches the search.
+
+**`jumpto: the cell of '<name>' isn't in this game (...)`** and **`jumpto: the worldspace of '<name>' isn't in this game (...)`**
+The mod that held the saved cell or worldspace is not in your game anymore (or its form changed), and no other form with the same editor ID was found. The bracket shows what was saved. Re-enable the mod, or save a new jump. See [[Saved jumps]].
+
+## Messages that are not errors
+
+- `jumpto: going to <place>`: the jump has started.
+- `jumpto: in <cell>`: you have arrived in an interior.
+- `jumpto: placed ...`: you were put in an exterior spot.
+- `jumpto: back at x, y, z`: you were put at a saved spot.
+- `jumpto: landed; god mode off` and `jumpto: landed (god mode stays on, as it was before)`: finished.
+
+## Known limits
+
+- **Alpha.** Expect bugs. Please report them at https://github.com/cecell/skyrim-blink-to/issues.
+- **Game versions.** Developed and tested on 1.6.1170. On 1.7.104 the DLL loads and its hooks install, but jumps have not been tested there. Other versions are untested. VR is not supported.
+- **Distant exterior cells can't be found by form ID.** The game only has an exterior cell's form while it is loaded. Use `X,Y`.
+- **Editor IDs need to be known to the game.** If a cell or worldspace's editor ID isn't found, use X,Y with a form ID for the worldspace.
+- **A short hitch** can happen when the mod searches a crowded cell for an open spot.
+- **Open sea** far from land can give a black screen, and the game may move you back.
+- **Walled cities are their own worldspaces.** Jumping to Whiterun's cell in Tamriel (such as `5,-3`) puts you in the empty version that is only meant to be seen from a distance. The real city is in `WhiterunWorld`.
+- **No delete command** for saved jumps. See [[Saved jumps]].
+- **Editing `jumps.json` while the game runs** has no effect, and the next save overwrites your edit.
+- **Reserved words.** A cell whose editor ID is exactly `whereami`, `save`, `back`, `listjumps` or `showjump` can only be reached by form ID.
+- **Console only.** The command isn't available to scripts or other mods.

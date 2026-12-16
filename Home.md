@@ -1,1 +1,123 @@
-Welcome to the skqe-better-coc wiki!
+# Skyrim Blink To
+
+A small SKSE plugin for Skyrim that adds one console command, `jumpto`. It takes you to any cell you name, from anywhere, and puts you down on open ground instead of inside a rock.
+
+> **Alpha.** This is a work in progress, shared so people can look at it, try it and tell me what breaks. There is **no release to download yet**. To try it you build it from source (see below). Expect rough edges.
+
+A note on names: the repository was just renamed to skyrim-blink-to, but the mod itself still goes by its older name, "SKQE Better COC". Its DLL is `SKQEBetterCOC.dll`, and its log file and saved-jumps folder use that name too. They are the same thing.
+
+## What it does
+
+You type `jumpto` in the console (the `~` key), followed by where you want to go:
+
+```
+jumpto 5,-3
+jumpto 12,5:DLC2SolstheimWorld
+jumpto WhiterunBanneredMare
+jumpto 0x000133C6
+```
+
+You can also remember a spot and come back to it later, facing the same way:
+
+```
+jumpto save my house
+jumpto back my house
+```
+
+## How it differs from vanilla coc and cow
+
+The game's own commands are useful but blunt.
+
+- `coc <cell>` takes you to a cell by editor ID. For an exterior cell it puts you at a fixed spot that can be inside a rock, a tree or a building.
+- `cow <worldspace> <x> <y>` takes you to exterior coordinates in a worldspace. It has the same landing problem. It also can't enter a worldspace you haven't visited yet this session without a black screen.
+
+`jumpto` adds this:
+
+- **One command for everything.** Coordinates, form IDs, editor IDs and other worldspaces all go through `jumpto`.
+- **A better landing spot.** In an exterior it looks for open, walkable ground near the middle of the cell and puts you a few units above it. See [[Where you land]].
+- **God mode while you fall.** You are protected from the jump until your feet touch the ground. Then your god mode setting goes back to what it was.
+- **It works from anywhere.** Including from inside an interior.
+- **Saved jumps.** Bookmark your exact position and heading, and use it from any character. See [[Saved jumps]].
+- **Helpful messages.** The console tells you where you landed and why a jump failed. See [[Troubleshooting]].
+
+## Requirements
+
+- Skyrim Special Edition or Anniversary Edition (Windows, not VR)
+- [SKSE64](https://skse.silverlock.org/)
+- [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)
+
+Tested versions:
+
+- **Developed and tested on Skyrim 1.6.1170.**
+- **On 1.7.104** the DLL loads and its hooks install, but **jumps have not been tested there**.
+- Other SE and AE versions: untested.
+- **VR is not supported.**
+
+## Building and installing
+
+There is no release. You build the DLL yourself. The full steps are in the [README](https://github.com/cecell/skyrim-blink-to/blob/main/README.md). In short, you need:
+
+- Visual Studio's C++ tools with the MSVC 14.44 toolset
+- CMake
+- Ninja
+- vcpkg
+
+Run these from a Visual Studio x64 developer prompt set to the 14.44 toolset (`vcvars64.bat -vcvars_ver=14.44`), inside the project folder:
+
+```
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo ^
+  -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake ^
+  -DVCPKG_TARGET_TRIPLET=x64-windows-static-md -DVCPKG_HOST_TRIPLET=x64-windows-static-md ^
+  -DVCPKG_OVERLAY_TRIPLETS=triplets
+cmake --build build
+ctest --test-dir build
+```
+
+The build downloads CommonLibSSE-NG at the commit named in `CMakeLists.txt`. Set `COMMONLIB_DIR` if you would rather use your own checkout.
+
+To install, put `SKQEBetterCOC.dll` in the game's `Data\SKSE\Plugins` folder (or install it with a mod manager). There is no plugin file (no .esp or .esm), so it does not use a load order slot.
+
+The project is licensed under GPL-3.0.
+
+## Quick start
+
+1. Install the requirements, build the DLL and install it as above.
+2. Start the game and load a save. The command does not work on the main menu.
+3. Open the console with `~` and type:
+
+```
+jumpto help
+```
+
+4. Try a jump to an exterior cell. This one is in Riverwood:
+
+```
+jumpto 5,-11:Tamriel
+```
+
+5. Find out where you are:
+
+```
+jumpto whereami
+```
+
+6. Bookmark a spot and come back to it:
+
+```
+jumpto save test spot
+jumpto back test spot
+```
+
+If nothing happens, or the console says the command is unknown, see [[Troubleshooting]].
+
+## Pages
+
+- [[I want to]]: a task index. Find the command for what you want to do.
+- [[Command reference]]: every form of `jumpto`, with arguments and sample output.
+- [[Saved jumps]]: names, the file, its format, sharing and deleting.
+- [[Where you land]]: how the landing spot is chosen, water, interiors, god mode and timeouts.
+- [[Troubleshooting]]: every message the mod prints, what to do, the log file and the known limits.
+
+## Feedback
+
+This is an alpha, so reports are very welcome. Please open an issue at https://github.com/cecell/skyrim-blink-to/issues. Tell us your Skyrim version, what you typed, what the console said, and attach the log file if you can (see [[Troubleshooting]]).
