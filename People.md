@@ -24,19 +24,24 @@ The name is the one the game shows (the NPC record's name, so translations work)
 
 You can also use a form ID of exactly eight hex digits, of the placed actor (the reference) or of the NPC (the base): `jumpto npc 0x00013BBF`.
 
+## Only unique NPCs
+
+The NPC must have the game's **unique** flag. That leaves out guards, bandits, animals and other NPCs the game places many times. If a name only matches such NPCs, the console says `jumpto: '<text>' only matches NPCs that aren't flagged unique (like guards and bandits); jumpto goes to unique NPCs`.
+
+A few named characters are not flagged unique in the game's own data, for example Illia, Eriana and Golldir. They can't be found by name. The same goes for mod characters whose author didn't set the flag. Go to their cell or to a map marker near them instead.
+
 ## When several people match
 
 - If there is exactly one match, or exactly one enabled, living, unique actor among them, you go there. So `jumpto cicero` and `jumpto ulfric` take you to the one that is active, although the game places Cicero three times and Ulfric four.
 - Otherwise the mod prints a numbered list, at most 20, nearest first (people in other worldspaces after those with a known distance), with the name, the place, the distance when you are in the same worldspace or cell, and `(dead)` or `(disabled)`. It says how many more there are.
 
 ```
-jumpto: 3 people match 'guard'; pick one with 'jumpto npc guard --N--'
-  1. Whiterun Guard  Whiterun (Tamriel 5,-3)  210 units
+jumpto: 5 people match 'captain'; pick one with 'jumpto npc captain --N--'
+  1. Captain Aldis  Solitude (Tamriel -16,25)  210 units
   2. ...
 ```
 
-- Pick one with `--N--`: `jumpto npc guard --2--`. The number means the list as it was shown last for that name.
-- `nearest` takes the nearest: `jumpto npc bandit nearest` (also useful for crowds of more than 20).
+- Pick one with `--N--`: `jumpto npc captain --2--`. The number means the list as it was shown last for that name.
 
 ## Where they are
 
@@ -66,10 +71,10 @@ jumpto npcs next
 jumpto npcs prev
 ```
 
-Without text: the unique people (not "Bandit" or "Skeleton"), one line each, sorted by name; with text: everyone whose name matches, each actor on a line. 20 per page, `next` and `prev` for the other pages.
+Without text: every unique NPC, one line each, sorted by name; with text: those whose name matches, each actor on a line. 20 per page, `next` and `prev` for the other pages.
 
 ## Things to know
 
-- Several people share names. In the base game and its DLC there are 1,414 different names on 12,850 placed actors; "Skeleton" alone has 507 and "Bandit" 135.
+- The base game and its DLC have 956 different names of unique NPCs. 56 of those names are on more than one actor: Cicero is placed three times, for example.
 - A first name alone identifies one unique NPC for almost every unique NPC.
 - The mod reads only plugin files that are in your load order, and only reads them.

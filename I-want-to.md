@@ -32,12 +32,11 @@ Lists matching people with their place and your distance to them (`jumpto npcs` 
 ## Choose between people with the same name
 
 ```
-jumpto npc guard
-jumpto npc guard --2--
-jumpto npc bandit nearest
+jumpto npc captain
+jumpto npc captain --2--
 ```
 
-The first prints a numbered list, nearest first; `--2--` picks number 2 from it; `nearest` takes the nearest. Details: [[People]].
+The first prints a numbered list, nearest first; `--2--` picks number 2 from it. Details: [[People]].
 
 ## Go to a city or town by name
 

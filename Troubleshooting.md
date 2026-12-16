@@ -50,8 +50,11 @@ You typed a colon and nothing after it. Remove the colon or add a worldspace.
 **`jumpto: nobody is called '<text>' (jumpto npcs <text> lists matching people)`**
 No person's name matches the text in any of the three ways (whole name, whole words, beginning of words). People are the actors in memory plus the placed actors of your load order. If the plugin reading has not finished you get `jumpto: the plugins are still being read for people who aren't in memory; using the actors in memory for now`: wait a few seconds and try again. Leveled placements have no name until they are loaded.
 
+**`jumpto: '<text>' only matches NPCs that aren't flagged unique (like guards and bandits); jumpto goes to unique NPCs`**
+NPCs with that name exist, but none has the game's unique flag. See [[People]].
+
 **`jumpto: <N> people match '<text>'; pick one with 'jumpto npc <text> --N--'`**
-Not an error: several people match and none of them is the one enabled, living, unique actor. Pick from the list with `--N--` or `nearest`. See [[People]].
+Not an error: several people match and none of them is the one enabled, living, unique actor. Pick from the list with `--N--`. See [[People]].
 
 **`jumpto: <name> isn't in the world right now (disabled); 'jumpto npc <name> force' goes to their spot anyway`**
 The person starts disabled (a quest has not enabled them) or is in a holding cell. Add `force` to go to their spot anyway.

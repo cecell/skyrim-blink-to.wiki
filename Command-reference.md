@@ -14,7 +14,7 @@ Quick list:
 | `jumpto <cell>[:worldspace]` | go to a cell by form ID or editor ID |
 | `jumpto <place>` | go to a place by its name: `whiterun`, `winterhold`, `raven rock`, or any map marker's name (see [[Places]]) |
 | `jumpto <person>` | go to a person by name (see [[People]]) |
-| `jumpto npc <name> [--N--\|nearest] [force]` | go to a person; `--N--` picks from the list, `force` goes even if they are disabled |
+| `jumpto npc <name> [--N--] [force]` | go to a unique NPC; `--N--` picks from the list, `force` goes even if they are disabled |
 | `jumpto npcs [text]` | list people, 20 per page; `next` and `prev` |
 | `jumpto places [text]` | list the built-in places, and map markers matching text |
 | `jumpto reset <place>` | give a place back its default spot |
@@ -108,7 +108,6 @@ Messages: `jumpto: going to <place>`, `jumpto: using your own '<name>'`, `jumpto
 ```
 jumpto npc <name>
 jumpto npc <name> --N--
-jumpto npc <name> nearest
 jumpto npc <name> force
 jumpto npc <8-digit form ID>
 jumpto npcs [text]
@@ -116,7 +115,7 @@ jumpto npcs next
 jumpto npcs prev
 ```
 
-`jumpto <name>` does the same as `jumpto npc <name>` when nothing earlier in the order matches; `npc` searches only people. Several people matching give a numbered list; `--N--` picks one; `nearest` takes the nearest; `force` goes to a disabled person's spot. `npcs` lists people (unique ones, or those matching the text), 20 per page. Everything about matching, arriving and the messages is on [[People]].
+`jumpto <name>` does the same as `jumpto npc <name>` when nothing earlier in the order matches; `npc` searches only people. Several people matching give a numbered list; `--N--` picks one; `force` goes to a disabled person's spot. `npcs` lists them, 20 per page. Only NPCs with the unique flag are found. Everything about matching, arriving and the messages is on [[People]].
 
 Messages: `jumpto: <name> is in <place>`, `jumpto: <N> people match '<text>'; pick one with 'jumpto npc <text> --N--'`, `jumpto: there is no number <N>; <M> people match`, `jumpto: nobody is called '<text>' (jumpto npcs <text> lists matching people)`, `jumpto: <name> isn't in the world right now (disabled); ...`, `jumpto: <name> isn't here now; this is where they're placed`, `jumpto: beside <name> (...)`.
 
