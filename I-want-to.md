@@ -10,6 +10,35 @@ jumpto 5,-3
 
 Details: [[Command reference]] (section "Go by coordinates"), and [[Where you land]].
 
+## Find a place when I only remember part of its name
+
+```
+jumpto *retching*
+jumpto dinya*
+jumpto ivarstead inn
+```
+
+`*` is any text and `?` is one character. One match: you go there. Several: a numbered list; `jumpto --3--` picks number 3, `jumpto next` shows the next page. Without stars, `jumpto ivarstead inn` finds names that contain every word you typed, and `jumpto mnzulft` offers close spellings. New in 0.5, not tried in game yet. Details: [[Searching]].
+
+## Find out where an inn is
+
+```
+jumpto *inn
+jumpto *skeever*
+```
+
+Every line of the list says where the place is: `The Winking Skeever  (interior, Solitude)`. Pick one with `jumpto --2--` to go inside. `jumpto the winking skeever` goes straight there; Solitude's inn is the Winking Skeever, Raven Rock's is the Retching Netch. Details: [[Searching]].
+
+## Go inside an interior by its name
+
+```
+jumpto the retching netch
+jumpto bee and barb
+jumpto Hall of the Dead
+```
+
+The name the game shows works, with or without a leading "The", and `&` for "and". Where several interiors have that name you get a list. Or search: `jumpto *netch*`. The editor ID (`jumpto WhiterunBanneredMare`) still works as before. Details: [[Searching]].
+
 ## Go to a person by name
 
 ```
@@ -152,7 +181,7 @@ jumpto listjumps
 jumpto listjumps house
 ```
 
-The second form lists only names that contain the text. Details: [[Command reference]] (section "listjumps").
+The second form lists only names that contain the text; `jumpto listjumps ho*` also takes `*` and `?`. Details: [[Command reference]] (section "listjumps").
 
 ## See where a saved jump is
 

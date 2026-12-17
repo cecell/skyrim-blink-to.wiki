@@ -8,6 +8,10 @@ Saved jumps are not part of your save games. They are shared by all your charact
 
 A saved jump whose name matches a place (see [[Places]]: `whiterun`, `Raven Rock`, any map marker's name; case, spaces, hyphens and apostrophes ignored) is your own spot for that place: `jumpto whiterun` and `jumpto back whiterun` go to it instead of the default place. `jumpto save whiterun` says so (`used instead of the default; 'jumpto reset whiterun' brings the default back`), `jumpto reset whiterun` or `jumpto deletejump whiterun` removes it, and `jumpto listjumps` marks it. The defaults themselves are never written to your file. A jump you saved earlier under such a name counts as an override too.
 
+## Going to a saved jump by its name
+
+Since 0.5 the exact name of any saved jump also works as a destination, without `back`: `jumpto my house` goes where `jumpto back my house` does (case, spaces, hyphens and apostrophes ignored). It is tried right after your own spots for places, before the built-in places. Saved jumps are also found by the search ([[Searching]]): `jumpto *house*` lists them with `(your jump)`, and `jumpto listjumps ho*` filters the list of your jumps with `*` and `?`.
+
 ## Names
 
 - 1 to 64 characters. (The mod counts bytes, so letters like "é" or non-English letters may count as more than one.)

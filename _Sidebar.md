@@ -3,6 +3,7 @@
 - [[Home]]
 - [[I want to]]
 - [[Command reference]]
+- [[Searching]]
 - [[Places]]
 - [[People]]
 - [[Saved jumps]]

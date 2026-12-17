@@ -45,7 +45,28 @@ The part after the `:` isn't a worldspace in your game. Check the spelling. Try 
 You typed a colon and nothing after it. Remove the colon or add a worldspace.
 
 **`jumpto: '<text>' isn't X,Y, a place or map marker name, and no cell has that form ID or editor ID`**
-`<text>` is not coordinates, not a built-in place, not a cell, not the name of any map marker and not a worldspace. Check the spelling; `jumpto places <part of the name>` searches the places and map markers.
+The message of versions before 0.5. Since 0.5 a name nothing matches gives the `jumpto: nothing matches` message above, after a search by words and by close spelling.
+
+**`jumpto: nothing matches '<text>' (not X,Y, a place, a map marker, a cell, a person or a worldspace). To search for part of a name put stars around it: jumpto *<text>*`**
+Since 0.5 this replaces the "isn't X,Y" message above. Nothing has that name, no name has all your words, and no name is a letter or two off. Put stars around the part you remember: `jumpto *retching*` ([[Searching]]). If test cells matched it says how many were left out; they work by editor ID.
+
+**`jumpto: jumpto doesn't read regular expressions: * stands for any text and ? for exactly one character, so try jumpto *<text>*`**
+You typed something like `.*beebarb.*` or `^whiterun$`. Use `*` and `?` instead.
+
+**`jumpto: '<text>' is too short to search; give at least 2 letters of the name, like jumpto *netch*`**
+A pattern needs at least 2 letters besides the `*` and `?`.
+
+**`jumpto: nothing matches '<text>'`** (after a pattern)
+No name matches the whole pattern. Remember that the whole name must match: `dinya` finds nothing, `dinya*` finds Dinya Balu.
+
+**`jumpto: nothing is called '<text>'. Did you mean one of these; pick one with 'jumpto --N--'`**
+Not an error: no name matches, but these are a letter or two off. The mod never jumps on a guess; pick one with `jumpto --N--`.
+
+**`jumpto: <N> matches for '<text>'; pick one with 'jumpto --N--'`**, **`jumpto: <N> interiors are called '<text>'; ...`**
+Not errors: several things match. `jumpto --3--` goes to number 3; `jumpto next` and `jumpto prev` turn the pages. A last line `  3 test cells not shown` counts the test cells that were left out.
+
+**`jumpto: there is no number <N>; the list has <M>`** and **`jumpto: there is no list to pick from; search first, like jumpto *netch*`**
+The number is not on the last list, or no list has been shown in this game yet.
 
 **`jumpto: nobody is called '<text>' (jumpto npcs <text> lists matching people)`**
 No person's name matches the text in any of the three ways (whole name, whole words, beginning of words). People are the actors in memory plus the placed actors of your load order. If the plugin reading has not finished you get `jumpto: the plugins are still being read for people who aren't in memory; using the actors in memory for now`: wait a few seconds and try again. Leveled placements have no name until they are loaded.
@@ -53,8 +74,8 @@ No person's name matches the text in any of the three ways (whole name, whole wo
 **`jumpto: '<text>' only matches NPCs that aren't flagged unique (like guards and bandits); jumpto goes to unique NPCs`**
 NPCs with that name exist, but none has the game's unique flag. See [[People]].
 
-**`jumpto: <N> people match '<text>'; pick one with 'jumpto npc <text> --N--'`**
-Not an error: several people match and none of them is the one enabled, living, unique actor. Pick from the list with `--N--`. See [[People]].
+**`jumpto: <N> people match '<text>'; pick one with 'jumpto --N--'`**
+Not an error: several people match and none of them is the one enabled, living, unique actor. Pick from the list with `--N--` (`jumpto --2--`, or `jumpto npc <text> --2--`). See [[People]].
 
 **`jumpto: <name> isn't in the world right now (disabled); 'jumpto npc <name> force' goes to their spot anyway`**
 The person starts disabled (a quest has not enabled them) or is in a holding cell. Add `force` to go to their spot anyway.
@@ -197,8 +218,9 @@ The mod that held the saved cell or worldspace is not in your game anymore (or i
 ## Known limits
 
 - **Plugin reading.** Since 0.4 the DLL reads the plugin files in your Data folder itself, with skqe linked in, to find placed actors (it only reads). If a plugin cannot be read the log says so (`jumpto: <plugin>: ...`) and its people are missing.
+- **Search is new in 0.5 and has not been tried in game.** The matching is tested; reading the game's interiors and their locations is not. If a place you know is missing from the lists, it may have been taken for a test cell by its name or editor ID: use its editor ID. The log (`jumpto: N interior cells indexed ...`, `jumpto: pattern '...' ...`) says what the search saw and how long it took.
 - **Alpha.** Expect bugs. Please report them at https://github.com/cecell/skyrim-blink-to/issues.
-- **Game versions.** Version 0.4 has been tried in game on 1.7.104. On 1.6.1170 only version 0.1 has been played; the game code that newer versions use was checked there. Not tried in game yet: the open cities handling (neither open cities mod has been tested), the return after a failed jump and the open sea landing. Before 1.6.1130 and on Special Edition, the older way into other worldspaces is used, untested. VR is not supported.
+- **Game versions.** Version 0.4 has been tried in game on 1.7.104 (0.5, search, not yet). On 1.6.1170 only version 0.1 has been played; the game code that newer versions use was checked there. Not tried in game yet: the open cities handling (neither open cities mod has been tested), the return after a failed jump and the open sea landing. Before 1.6.1130 and on Special Edition, the older way into other worldspaces is used, untested. VR is not supported.
 - **Distant exterior cells can't be found by form ID.** The game only has an exterior cell's form while it is loaded. Use `X,Y`.
 - **Editor IDs need to be known to the game.** If a cell or worldspace's editor ID isn't found, use X,Y with a form ID for the worldspace.
 - **A short hitch** can happen when the mod searches a crowded cell for an open spot.

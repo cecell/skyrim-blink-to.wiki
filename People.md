@@ -20,7 +20,9 @@ The name is the one the game shows (the NPC record's name, so translations work)
 2. the words you typed are whole words of the name: `lydia`, `ulfric`, `teldryn`
 3. the words you typed begin words of the name: `teld`, `ulf stormc`
 
-`jumpto <text>` tries people after X,Y, places, cells, map markers and before a worldspace alone (see [[Places]] for the order). `jumpto npc <text>` searches only people.
+`jumpto <text>` tries people after X,Y, places, cells, map markers, interiors by name and before a worldspace alone (see [[Places]] for the order). `jumpto npc <text>` searches only people.
+
+With `*` and `?` the name is a pattern, new in 0.5 and not tried in game yet: `jumpto dinya*` matches Dinya Balu, `jumpto npc *balu` too, `jumpto npcs *balu` lists. One match: you go. Several: the numbered list. Searching also looks at the place a person is in (`jumpto dinya temple`), see [[Searching]].
 
 You can also use a form ID of exactly eight hex digits, of the placed actor (the reference) or of the NPC (the base): `jumpto npc 0x00013BBF`.
 
@@ -33,15 +35,15 @@ A few named characters are not flagged unique in the game's own data, for exampl
 ## When several people match
 
 - If there is exactly one match, or exactly one enabled, living, unique actor among them, you go there. So `jumpto cicero` and `jumpto ulfric` take you to the one that is active, although the game places Cicero three times and Ulfric four.
-- Otherwise the mod prints a numbered list, at most 20, nearest first (people in other worldspaces after those with a known distance), with the name, the place, the distance when you are in the same worldspace or cell, and `(dead)` or `(disabled)`. It says how many more there are.
+- Otherwise the mod prints a numbered list (since 0.5 the shared list of [[Searching]], 20 per page, `jumpto next` for more), nearest first (people in other worldspaces after those with a known distance), with the name, the place, and `(dead)` or `(disabled)`.
 
 ```
-jumpto: 5 people match 'captain'; pick one with 'jumpto npc captain --N--'
-  1. Captain Aldis  Solitude (Tamriel -16,25)  210 units
+jumpto: 5 people match 'captain'; pick one with 'jumpto --N--'
+  1. Captain Aldis  (person, Solitude (Tamriel -16,25))
   2. ...
 ```
 
-- Pick one with `--N--`: `jumpto npc captain --2--`. The number means the list as it was shown last for that name.
+- Pick one with `--N--`: `jumpto --2--` (the last list, whatever kind), or `jumpto npc captain --2--`. The number means the list as it was shown last.
 
 ## Where they are
 
@@ -71,7 +73,7 @@ jumpto npcs next
 jumpto npcs prev
 ```
 
-Without text: every unique NPC, one line each, sorted by name; with text: those whose name matches, each actor on a line. 20 per page, `next` and `prev` for the other pages.
+Without text: every unique NPC, one line each, sorted by name; with text: those whose name matches (a pattern with `*` or `?` works), one line per person. 20 per page, `next` and `prev` for the other pages (`jumpto next` and `jumpto prev` do the same). The lines are in the shared format of [[Searching]], so `jumpto --3--` picks number 3 of the list.
 
 ## Things to know
 

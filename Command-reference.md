@@ -1,6 +1,6 @@
 # Command reference
 
-Everything starts with `jumpto`, typed in the console. The word `jumpto` and all the sub-commands (`whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump`, `removejump`, `places`, `reset`, `npc`, `npcs`, `help`) can be written in any case.
+Everything starts with `jumpto`, typed in the console. The word `jumpto` and all the sub-commands (`whereami`, `save`, `back`, `listjumps`, `showjump`, `deletejump`, `removejump`, `places`, `reset`, `npc`, `npcs`, `next`, `prev`, `help`) can be written in any case.
 
 Every message the mod prints appears in the console and is also written to the log file (see [[Troubleshooting]]). Messages start with `jumpto:`. Most sample output below uses invented values. Those are marked as examples.
 
@@ -13,17 +13,21 @@ Quick list:
 | `jumpto X,Y[:worldspace]` | go to an exterior cell by grid coordinates |
 | `jumpto <cell>[:worldspace]` | go to a cell by form ID or editor ID |
 | `jumpto <place>` | go to a place by its name: `whiterun`, `winterhold`, `raven rock`, or any map marker's name (see [[Places]]) |
+| `jumpto <interior>` | go inside an interior by its displayed name (`the retching netch`, `bee and barb`) or editor ID |
 | `jumpto <person>` | go to a person by name (see [[People]]) |
+| `jumpto *text*` | search (new in 0.5): `*` any text, `?` one character; one match goes, several give a numbered list (see [[Searching]]) |
+| `jumpto --3--` | pick number 3 of the last list; `jumpto <same text> --3--` works too |
+| `jumpto next` / `jumpto prev` | turn the pages of the last list |
 | `jumpto npc <name> [--N--] [force]` | go to a unique NPC; `--N--` picks from the list, `force` goes even if they are disabled |
-| `jumpto npcs [text]` | list people, 20 per page; `next` and `prev` |
-| `jumpto places [text]` | list the built-in places, and map markers matching text |
+| `jumpto npcs [text]` | list people, 20 per page; `next` and `prev` (the text may have `*` and `?`) |
+| `jumpto places [text]` | list the built-in places, and map markers matching text (the text may have `*` and `?`) |
 | `jumpto reset <place>` | give a place back its default spot |
 | `jumpto reset all` | give every overridden place back its default |
 | `jumpto <worldspace>` | go to a worldspace without naming a cell: Raven Rock, Whiterun's gate, a city gate, an entrance |
 | `jumpto whereami` | show where you are |
 | `jumpto save <name>` | remember where you are |
 | `jumpto back <name>` | go back to a saved spot |
-| `jumpto listjumps [text]` | list saved jumps |
+| `jumpto listjumps [text]` | list saved jumps (the text may have `*` and `?`) |
 | `jumpto showjump <name>` | show where a saved jump is |
 | `jumpto deletejump <name>` | forget a saved jump (also `removejump`) |
 | `jumpto help` | show the syntax |
@@ -99,9 +103,24 @@ jumpto bleak falls barrow
 
 Places have their own page: [[Places]]. In short: the five cities take you just inside the gate, the towns and villages to their map marker's fast travel target, any other map marker by its displayed name to its fast travel target. Names ignore case, spaces, hyphens and apostrophes. `jumpto save <place name>` makes your own spot for the place, `jumpto reset <place name>` brings the default back.
 
-Order in which `jumpto <text>` is tried: X,Y; your own spot for a place; a built-in place; a cell by form ID or editor ID; a map marker by name; a person by name; a worldspace alone.
+Order in which `jumpto <text>` is tried: X,Y; your own spot for a place; one of your saved jumps by its exact name; a built-in place; a cell by form ID or editor ID; a map marker by name; an interior by its displayed name; a person by name; a worldspace alone. If nothing matches, the text is searched by its words, then by close spellings (see [[Searching]]). Text with `*` or `?` goes straight to the search.
 
 Messages: `jumpto: going to <place>`, `jumpto: using your own '<name>'`, `jumpto: <place> is in <plugin>, which isn't loaded`, `jumpto: there is also a marker called '<name>' in <worldspace> (<form ID>)`.
+
+## Search
+
+```
+jumpto *retching*
+jumpto dinya*
+jumpto ivarstead inn
+jumpto --3--
+jumpto next
+jumpto prev
+```
+
+New in 0.5, not tried in game yet. `*` is any text (also none), `?` exactly one character; the whole name must match; case, spaces, hyphens and apostrophes are ignored, `&` is "and", a leading "The" is optional. Places, your saved jumps, map markers, interiors (displayed name and editor ID), unique people and worldspaces are searched. One match: you go there. Several: a numbered list, 20 per page, each line with its kind and where it is, like `  1. The Retching Netch  (interior, Raven Rock)`. `jumpto --3--` picks number 3 of the last list (also after `npc` or `npcs`), `jumpto next` and `jumpto prev` turn the pages. Test cells (judged by their names) are left out and counted on a last line. Everything is on [[Searching]].
+
+Messages: `jumpto: <N> matches for '<text>'; pick one with 'jumpto --N--'`, `jumpto: <N> interiors are called '<text>'; ...`, `jumpto: nothing is called '<text>'. Did you mean one of these; ...`, `jumpto: '<text>' is too short to search; give at least 2 letters of the name, like jumpto *netch*`, `jumpto: nothing matches '<text>'`, `jumpto: there is no number <N>; the list has <M>`, `jumpto: there is no list to pick from; search first, like jumpto *netch*`, `  <N> test cells not shown`.
 
 ## npc and npcs
 
@@ -115,9 +134,9 @@ jumpto npcs next
 jumpto npcs prev
 ```
 
-`jumpto <name>` does the same as `jumpto npc <name>` when nothing earlier in the order matches; `npc` searches only people. Several people matching give a numbered list; `--N--` picks one; `force` goes to a disabled person's spot. `npcs` lists them, 20 per page. Only NPCs with the unique flag are found. Everything about matching, arriving and the messages is on [[People]].
+`jumpto <name>` does the same as `jumpto npc <name>` when nothing earlier in the order matches; `npc` searches only people. Several people matching give a numbered list (the shared list of [[Searching]]); `--N--` picks one, also as `jumpto --N--`; `force` goes to a disabled person's spot. With `*` or `?` (`jumpto npc dinya*`, `jumpto npcs *balu`) the name is a pattern. `npcs` lists them, 20 per page. Only NPCs with the unique flag are found. Everything about matching, arriving and the messages is on [[People]].
 
-Messages: `jumpto: <name> is in <place>`, `jumpto: <N> people match '<text>'; pick one with 'jumpto npc <text> --N--'`, `jumpto: there is no number <N>; <M> people match`, `jumpto: nobody is called '<text>' (jumpto npcs <text> lists matching people)`, `jumpto: <name> isn't in the world right now (disabled); ...`, `jumpto: <name> isn't here now; this is where they're placed`, `jumpto: beside <name> (...)`.
+Messages: `jumpto: <name> is in <place>`, `jumpto: <N> people match '<text>'; pick one with 'jumpto --N--'`, `jumpto: there is no number <N>; the list has <M>`, `jumpto: nobody is called '<text>' (jumpto npcs <text> lists matching people)`, `jumpto: <name> isn't in the world right now (disabled); ...`, `jumpto: <name> isn't here now; this is where they're placed`, `jumpto: beside <name> (...)`.
 
 ## places
 
@@ -126,7 +145,7 @@ jumpto places
 jumpto places <text>
 ```
 
-Lists the built-in places in groups, with `(yours)` after those you have overridden, and says that any map marker name works. With text, only the places whose name contains it, and also the map markers whose name contains it (at most 40, then `... and N more`).
+Lists the built-in places in groups, with `(yours)` after those you have overridden, and says that any map marker name works. With text, only the places whose name contains it, and also the map markers whose name contains it (at most 40, then `... and N more`). With `*` or `?` in the text, a numbered list of the matching places and map markers instead (see [[Searching]]).
 
 ## reset
 
@@ -324,7 +343,7 @@ jumpto listjumps
 jumpto listjumps <text>
 ```
 
-Lists your saved jumps, sorted ignoring case. With text, it lists only those whose name contains the text (ignoring case).
+Lists your saved jumps, sorted ignoring case. With text, it lists only those whose name contains the text (ignoring case); with `*` or `?` in the text, those whose whole name matches the pattern.
 
 Output (names and values are examples):
 

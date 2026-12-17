@@ -33,17 +33,23 @@ Every map marker with a name works as a place, by the name the map shows: `jumpt
 
 If several markers have the same name, the one in your worldspace is used, else the one in Tamriel, else the one with the lowest form ID. The others are listed in the console: `jumpto: there is also a marker called 'X' in <worldspace> (<form ID>)`.
 
-`jumpto places <text>` lists the built-in places and up to 40 map markers whose name contains the text, and says how many more there are.
+`jumpto places <text>` lists the built-in places and up to 40 map markers whose name contains the text, and says how many more there are. With `*` or `?` in the text (`jumpto places *stead*`) it gives the numbered list of [[Searching]] instead, of the places and map markers that match; `jumpto --2--` goes to number 2.
 
 ## What `jumpto <text>` tries, in order
 
 1. `X,Y` (two numbers)
 2. your own spot for a built-in place (see below)
-3. a built-in place
-4. a cell by form ID or editor ID
-5. a map marker by its name (your own spot for it, if you have saved one)
-6. a person by name (see [[People]])
-7. a worldspace alone (Solstheim: Raven Rock, and so on; see [[Command reference]])
+3. any of your saved jumps, by its exact name (new in 0.5)
+4. a built-in place
+5. a cell by form ID or editor ID
+6. a map marker by its name
+7. an interior by its displayed name, with or without a leading "The" (new in 0.5; see [[Searching]])
+8. a person by name (see [[People]])
+9. a worldspace alone (Solstheim: Raven Rock, and so on; see [[Command reference]])
+
+If none matches, the text is searched by its words, then by close spellings (new in 0.5, see [[Searching]]). A text with `*` or `?` is a search from the start: `jumpto *rock*` lists the places, markers, interiors and people with rock in their name.
+
+A marker wins over an interior of the same name, so `jumpto bleak falls barrow` still goes to the barrow's map marker, as before; the interiors of that name are in `jumpto *bleak falls*`.
 
 So a built-in place wins over a cell with the same editor ID. In the base game and its DLC three cells are named like a place: `Riverwood` (009732), `Whiterun` (009655) and `Kynesgrove` (00B580). `jumpto riverwood` now goes to the town; `jumpto 00009732` (the form ID) still reaches the cell. Mods can add more such names.
 
