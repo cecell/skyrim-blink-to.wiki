@@ -13,7 +13,7 @@ Names are matched ignoring case, spaces, hyphens and apostrophes: `Shor's Stone`
 
 `jumpto places` lists them. Any map marker's name works too, see "Any map marker" below.
 
-> **Not tried in game yet.** Places are new in 0.3. The destinations were read from the game's data files, but nothing here has been tried in the game.
+> Places are new in 0.3. Cities, towns and map markers have been tried in game on 1.7.104; using your own spot for a place has not been yet.
 
 ## The built-in places
 

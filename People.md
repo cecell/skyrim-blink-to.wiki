@@ -10,7 +10,7 @@ jumpto npc ulfric
 
 You land about 120 units in front of them, facing them, on the floor, with a clear line and room for your body. The mod never moves, enables or changes the person.
 
-> **Not tried in game yet.** People are new in 0.4. The plugin reading was checked against a database of the five base plugins, but nothing here has been tried in the game.
+> People are new in 0.4 and have been tried in game on 1.7.104. The plugin reading was also checked against a database of the five base plugins.
 
 ## How names are matched
 
