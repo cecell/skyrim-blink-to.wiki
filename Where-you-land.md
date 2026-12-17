@@ -10,7 +10,7 @@ This page explains what `jumpto` does after you press Enter, and how it picks wh
 
    *Older way.* This direct move is used on game 1.6.1130 and later, and only if the game's code is what the mod expects. Otherwise (Special Edition, other versions) it works the old way: from an interior or another worldspace it first moves you to a reference inside the target worldspace (a map marker if there is one, otherwise any enabled reference in the worldspace's persistent cell), the way a door or boat would, waits 1.5 seconds after you arrive, and then runs `cow`. That is needed because plain `cow` can't enter a worldspace you haven't entered yet this session (black screen, then back). The log says which way a jump used.
 
-   **Not tried in game yet.** The direct move was worked out from the game's code and from the way another mod uses it for doors. It has not been tried in game in this mod.
+   The direct move has been tried in game on 1.7.104, including into a worldspace not visited yet in the session.
 2. **It waits for the cell to be ready.** The cell must be loaded and have collision. Then the mod waits until the objects in the cell have had time to load their collision: at least 1.5 seconds after the cell attaches, and until no new object has loaded for 0.5 seconds. It never waits more than 8 seconds for this.
 3. **It places you.** Exterior: it searches for the spot (below). Interior: you stay where the game put you. `jumpto back` and a worldspace given alone (Raven Rock and the like): you go to the exact spot, 8 units higher, at the saved heading.
 4. **God mode stays on until you land.** When you land, god mode goes back to how it was.

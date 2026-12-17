@@ -56,12 +56,11 @@ The game's own commands are useful but blunt.
 - [SKSE64](https://skse.silverlock.org/)
 - [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)
 
-Versions 0.3 (places by name) and 0.4 (people by name) have not been tried in game.
-
 Tested versions:
 
-- **Version 0.1 was developed and tested on Skyrim 1.6.1170.** On 1.7.104 the DLL loads and its hooks install.
-- **Version 0.2's new way into other worldspaces has not been tried in game on any version.** It was checked in the game's code on 1.6.1170 and 1.7.104. The same goes for the worldspace-alone destinations and the open cities handling (neither open cities mod has been tested).
+- **Skyrim 1.7.104:** version 0.4 has been tried in game: other worldspaces, cities and towns, map markers and people by name.
+- **Skyrim 1.6.1170:** version 0.1 was developed and tested there. The game code that newer versions use was checked on it, but they have not been played there.
+- Not tried in game yet: the open cities handling (neither open cities mod has been tested), the way back after a failed jump, and landing on open sea.
 - Other SE and AE versions: untested; before 1.6.1130 the older way in (a marker, then `cow`) is used.
 - **VR is not supported.**
 
