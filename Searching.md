@@ -11,7 +11,7 @@ jumpto *skeever*
 
 If one thing matches, you go there. If several match, you get a numbered list and pick one.
 
-> **Searching is new in 0.5 and has not been tried in game yet.** The matching (wildcards, words, close spellings, ranking, paging) is checked by unit tests and against the names of the base game and its DLC, but the part that reads the live game (the interiors and their locations) has not been played. Please report what you find.
+> **Searching is new in 0.5.** It has been tried in game on 1.7.104, and the matching (wildcards, words, close spellings, ranking, paging) is checked by unit tests. Please report what you find.
 
 ## Wildcards
 

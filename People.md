@@ -22,7 +22,7 @@ The name is the one the game shows (the NPC record's name, so translations work)
 
 `jumpto <text>` tries people after X,Y, places, cells, map markers, interiors by name and before a worldspace alone (see [[Places]] for the order). `jumpto npc <text>` searches only people.
 
-With `*` and `?` the name is a pattern, new in 0.5 and not tried in game yet: `jumpto dinya*` matches Dinya Balu, `jumpto npc *balu` too, `jumpto npcs *balu` lists. One match: you go. Several: the numbered list. Searching also looks at the place a person is in (`jumpto dinya temple`), see [[Searching]].
+With `*` and `?` the name is a pattern, new in 0.5: `jumpto dinya*` matches Dinya Balu, `jumpto npc *balu` too, `jumpto npcs *balu` lists. One match: you go. Several: the numbered list. Searching also looks at the place a person is in (`jumpto dinya temple`), see [[Searching]].
 
 You can also use a form ID of exactly eight hex digits, of the placed actor (the reference) or of the NPC (the base): `jumpto npc 0x00013BBF`.
 

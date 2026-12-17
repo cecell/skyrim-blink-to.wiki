@@ -18,7 +18,7 @@ jumpto dinya*
 jumpto ivarstead inn
 ```
 
-`*` is any text and `?` is one character. One match: you go there. Several: a numbered list; `jumpto --3--` picks number 3, `jumpto next` shows the next page. Without stars, `jumpto ivarstead inn` finds names that contain every word you typed, and `jumpto mnzulft` offers close spellings. New in 0.5, not tried in game yet. Details: [[Searching]].
+`*` is any text and `?` is one character. One match: you go there. Several: a numbered list; `jumpto --3--` picks number 3, `jumpto next` shows the next page. Without stars, `jumpto ivarstead inn` finds names that contain every word you typed, and `jumpto mnzulft` offers close spellings. New in 0.5. Details: [[Searching]].
 
 ## Find out where an inn is
 

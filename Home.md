@@ -46,7 +46,7 @@ The game's own commands are useful but blunt.
 - **God mode while you fall.** You are protected from the jump until your feet touch the ground. Then your god mode setting goes back to what it was.
 - **It works from anywhere.** Including from inside an interior.
 - **Places by name.** `jumpto whiterun`, `jumpto winterhold`, `jumpto shors stone`: the five cities, the towns and villages and three places on Solstheim are built in, and any map marker's name works. Save your own spot under a place's name to override it, and `jumpto reset` brings the default back. See [[Places]].
-- **Search by part of a name (new in 0.5, not tried in game yet).** `jumpto *retching*` takes you to The Retching Netch; `jumpto dinya*` to Dinya Balu; `jumpto ivarstead inn` to the Vilemyr Inn. One match: you go; several: a numbered list with the place of each, `jumpto --3--` picks, `jumpto next` turns the page. Interiors can now be reached by their displayed name (`jumpto bee and barb`). See [[Searching]].
+- **Search by part of a name (new in 0.5).** `jumpto *retching*` takes you to The Retching Netch; `jumpto dinya*` to Dinya Balu; `jumpto ivarstead inn` to the Vilemyr Inn. One match: you go; several: a numbered list with the place of each, `jumpto --3--` picks, `jumpto next` turns the page. Interiors can now be reached by their displayed name (`jumpto bee and barb`). See [[Searching]].
 - **People by name.** `jumpto lydia`, `jumpto teldryn sero`: you arrive beside them, facing them. The mod reads the placed actors of your load order for people whose cells are not loaded. See [[People]].
 - **Saved jumps.** Bookmark your exact position and heading, and use it from any character; delete them with `jumpto deletejump`. A damaged entry in the file does not spoil the others. See [[Saved jumps]].
 - **Open cities.** With Open Cities Skyrim or SR Exterior Cities the city is in Tamriel; jumps to the city worldspace go to the same place in Tamriel. See [[Where you land]].
@@ -60,7 +60,7 @@ The game's own commands are useful but blunt.
 
 Tested versions:
 
-- **Skyrim 1.7.104:** version 0.4 has been tried in game: other worldspaces, cities and towns, map markers and people by name. Version 0.5 (search) has not been tried in game yet.
+- **Skyrim 1.7.104:** versions 0.4 and 0.5 have been tried in game: other worldspaces, cities and towns, map markers, people by name, and searching by part of a name.
 - **Skyrim 1.6.1170:** version 0.1 was developed and tested there. The game code that newer versions use was checked on it, but they have not been played there.
 - Not tried in game yet: the open cities handling (neither open cities mod has been tested), the way back after a failed jump, and landing on open sea.
 - Other SE and AE versions: untested; before 1.6.1130 the older way in (a marker, then `cow`) is used.
